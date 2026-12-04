@@ -1,18 +1,5 @@
 ---
 import { Instagram } from "@lucide/astro";
-
-const slides = [
-  {
-    href: "/local/quillon",
-    image: "/slide2.png",
-    title: "slide2",
-  },
-  {
-    href: "/cotiza-tu-carro",
-    image: "/slide1.jpg",
-    title: "slide1",
-  },
-];
 ---
 
 <div class="bg-white">
@@ -30,42 +17,20 @@ const slides = [
 
   <section>
     <div class="container mx-auto px-4 pb-4 lg:pt-4">
-      <div class="splide" role="group" aria-label="Slide Loomo Aleman">
-        <div class="splide__track">
-          <ul class="splide__list">
-            {
-              slides.map((slide) => (
-                <li class="splide__slide">
-                  <a href={slide.href} aria-label={slide.title}>
-                    <img
-                      src={slide.image}
-                      alt={slide.title}
-                      class="w-full object-cover min-h-[300px] lg:min-h-[550px] rounded"
-                    />
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
+      <a
+        href="/local/talcahuano"
+        aria-label="Lomo Alemán Talcahuano - Apertura 30 Noviembre"
+        class="block"
+      >
+        <picture>
+          <source media="(min-width: 1024px)" srcset="/slides/large.webp" />
+          <img
+            src="/slides/medium.webp"
+            alt="Lomo Alemán Talcahuano - Apertura 30 Noviembre, Lago Llanquihue 277, Talcahuano"
+            class="w-full h-auto rounded"
+          />
+        </picture>
+      </a>
     </div>
   </section>
 </div>
-
-<script>
-  import "@splidejs/splide/css";
-  import Splide from "@splidejs/splide";
-  new Splide(".splide", {
-    autoplay: true,
-    arrows: false,
-    perPage: 1,
-    gap: 15,
-    breakpoints: {
-      1200: {
-        gap: 0,
-        perPage: 1,
-      },
-    },
-  }).mount();
-</script>
