@@ -1,0 +1,81 @@
+---
+import { branches } from "../lib/branches";
+import Boton from "./Boton.astro";
+import Contenedor from "./Contenedor.astro";
+import Pastilla from "./Pastilla.astro";
+import TituloSeccion from "./TituloSeccion.astro";
+
+const VISIBLES = 8;
+const comunas = ["Concepción", "Penco", "San Pedro", "Hualpén", "Lota"];
+---
+
+<section id="locales" class="bg-kohle text-creme scroll-mt-16">
+  <Contenedor class="py-16 lg:py-24 flex flex-col lg:flex-row gap-12 lg:gap-14">
+    <div class="lg:w-[400px] lg:shrink-0">
+      <TituloSeccion antetitulo="Standorte · Locales" color="text-senf" class="text-6xl lg:text-[74px]">
+        {branches.length} locales.<br /><span class="text-senf">Elige el tuyo.</span>
+      </TituloSeccion>
+      <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar por comuna">
+        {
+          comunas.map((comuna) => (
+            <Pastilla fondo="oscuro" data-comuna={comuna} aria-pressed="false">
+              {comuna}
+            </Pastilla>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="flex-1 min-w-0">
+      <ul id="lista-locales">
+        {
+          branches.map((branch, i) => (
+            <li
+              class="border-b border-dashed border-kohle-linea"
+              data-buscar={`${branch.name} ${branch.address}`}
+              hidden={i >= VISIBLES}
+              data-inicial={i < VISIBLES ? "" : undefined}
+            >
+              <div class="flex items-center gap-4 sm:gap-6 py-4">
+                <span class="w-6 sm:w-8 shrink-0 font-mono text-[13px] text-senf">{String(i + 1).padStart(2, "0")}</span>
+                <div class="flex-1 min-w-0 sm:flex sm:items-center sm:gap-6">
+                  <h3 class="sm:w-60 sm:shrink-0 font-display font-extrabold uppercase leading-none text-2xl sm:text-3xl">
+                    {branch.name}
+                  </h3>
+                  <p class="mt-1 sm:mt-0 font-mono text-xs sm:text-[13px] text-arena-oscura">{branch.address}</p>
+                </div>
+                <Boton href={`/local/${branch.slug}`} aria-label={`Pedir en ${branch.name}`} variante="plano" talla="sm" class="shrink-0">
+                  Pedir →
+                </Boton>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        id="ver-locales"
+        href="/locales"
+        class="inline-block mt-6 py-3 font-mono font-semibold uppercase tracking-wider text-sm text-senf underline underline-offset-4 hover:text-creme transition"
+      >
+        Ver los {branches.length} locales →
+      </a>
+    </div>
+  </Contenedor>
+</section>
+
+<script>
+  const rows = [...document.querySelectorAll<HTMLLIElement>("#lista-locales > li")];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>("[data-comuna]")];
+  let comuna = "";
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      // Tocar de nuevo la comuna activa quita el filtro
+      comuna = comuna === chip.dataset.comuna ? "" : chip.dataset.comuna!;
+      rows.forEach((row) => {
+        row.hidden = comuna ? !row.dataset.buscar!.includes(comuna) : !("inicial" in row.dataset);
+      });
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.comuna === comuna)));
+    });
+  });
+</script>

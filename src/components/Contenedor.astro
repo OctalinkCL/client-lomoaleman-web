@@ -1,0 +1,12 @@
+---
+// Ancho máximo y márgenes laterales comunes a todas las secciones
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: clase, ...resto } = Astro.props;
+---
+
+<div class:list={["max-w-7xl mx-auto px-5 lg:px-8", clase]} {...resto}>
+  <slot />
+</div>

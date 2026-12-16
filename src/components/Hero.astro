@@ -1,0 +1,227 @@
+---
+import Boton from "./Boton.astro";
+import Contenedor from "./Contenedor.astro";
+import { branches } from "../lib/branches";
+
+const titular = [
+  { texto: "Sándwiches", delay: ".1s" },
+  { texto: "con alma", delay: ".25s", destacado: true },
+  { texto: "alemana.", delay: ".4s" },
+];
+const palabras = ["Chucrut", "Rotkohl", "Pepinillo dill", "Mostaza miel", "Lomo ahumado", "Prost!"];
+// Cada mitad de la cinta debe ser más ancha que la pantalla para que no se vea el corte
+const cinta = [...palabras, ...palabras, ...palabras].join(" ✦ ") + " ✦ ";
+---
+
+<section class="relative overflow-hidden bg-kohle text-creme">
+  <Contenedor class="pt-6 pb-14 lg:pb-16">
+    <div
+      class="flex flex-wrap justify-between gap-x-6 gap-y-2 pb-3 border-b border-dashed border-kohle-linea font-mono text-xs sm:text-[13px] uppercase tracking-widest text-arena-oscura"
+    >
+      <span>Sandwichería · Delivery</span>
+      <span>Gran Concepción · {branches.length} locales</span>
+      <span class="hidden sm:inline">Willkommen</span>
+    </div>
+
+    <div class="mt-8 lg:mt-10 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
+      <div class="columna min-w-0">
+        <p class="aparece mb-4 font-accent text-3xl sm:text-4xl text-senf">Guten Appetit</p>
+        <h1 class="titular font-display font-black uppercase">
+          {
+            titular.map((linea) => (
+              <span class="linea">
+                <span class:list={{ "text-senf": linea.destacado }} style={`animation-delay: ${linea.delay}`}>
+                  {linea.texto}
+                </span>
+              </span>
+            ))
+          }
+        </h1>
+        <p class="mt-7 max-w-[520px] text-lg lg:text-[19px] leading-relaxed text-arena">
+          Chucrut, rotkohl, pepinillo dill y lomo ahumado. Pide en tu local más cercano o directo por
+          WhatsApp.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <Boton href="#locales">Pedir ahora</Boton>
+          <Boton href="/carta" variante="borde-claro">Ver la carta</Boton>
+        </div>
+      </div>
+
+      <div class="escena relative w-full max-w-[660px] aspect-square mx-auto">
+        <div class="rayos" aria-hidden="true"></div>
+        <div class="posavasos" aria-hidden="true"></div>
+        <svg class="anillo" aria-hidden="true" viewBox="0 0 200 200">
+          <defs>
+            <path id="anillo-texto" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"></path>
+          </defs>
+          <text class="font-mono font-semibold fill-kohle" font-size="10.5" letter-spacing="2">
+            <textPath href="#anillo-texto" textLength="500" lengthAdjust="spacing">
+              LOMO ALEMÁN ✦ SANDWICHERÍA ✦ DELIVERY ✦ GUTEN APPETIT ✦ PROST ✦
+            </textPath>
+          </text>
+        </svg>
+        <div class="recorte">
+          <!-- El video se asigna por script: Safari necesita HEVC con alfa y el resto VP9 -->
+          <video
+            id="mascota"
+            class="mascota"
+            poster="/hero/mascota.webp"
+            data-webm="/hero/mascota.webm"
+            data-safari="/hero/mascota-safari.mp4"
+            width="864"
+            height="768"
+            muted
+            loop
+            playsinline
+            aria-label="Mascota de Lomo Alemán saludando"
+          ></video>
+        </div>
+      </div>
+    </div>
+  </Contenedor>
+</section>
+
+<div class="overflow-hidden whitespace-nowrap py-3 lg:py-4 bg-senf text-kohle border-y-[3px] border-kohle">
+  <div class="cinta inline-flex font-display font-black uppercase tracking-wide text-3xl lg:text-[40px] leading-none">
+    <span class="pr-3">{cinta}</span>
+    <span class="pr-3" aria-hidden="true">{cinta}</span>
+  </div>
+</div>
+
+<script>
+  const video = document.getElementById("mascota") as HTMLVideoElement | null;
+
+  // Con "reducir movimiento" queda solo la imagen fija
+  if (video && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const ua = navigator.userAgent;
+    // En iPhone y iPad todos los navegadores usan el motor de Safari
+    const isWebKit =
+      /iPhone|iPad|iPod/.test(ua) ||
+      (/Safari/.test(ua) && !/Chrome|Chromium|Android|Edg\/|OPR\/|Firefox\//.test(ua));
+
+    video.muted = true;
+    video.src = (isWebKit ? video.dataset.safari : video.dataset.webm) ?? "";
+    // Si el navegador bloquea la reproducción (ahorro de batería), volver a la imagen
+    video.play().catch(() => {
+      video.removeAttribute("src");
+      video.load();
+    });
+  }
+</script>
+
+<style>
+  .columna {
+    container-type: inline-size;
+  }
+  /* El tamaño sigue al ancho de la columna para que "Sándwiches" no se corte */
+  .titular {
+    font-size: min(20cqw, 150px);
+    line-height: 0.88;
+  }
+  /* El margen negativo deja sitio a las tildes dentro del recorte de la animación */
+  .linea {
+    display: block;
+    overflow: hidden;
+    padding: 0.2em 0 0.04em;
+    margin-top: -0.2em;
+  }
+  .linea > span {
+    display: block;
+    animation: subir 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .aparece {
+    animation: entrar 0.8s ease-out both;
+  }
+  .escena {
+    animation: entrar 1s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .rayos {
+    position: absolute;
+    left: 50%;
+    top: 52.5%;
+    width: 170%;
+    aspect-ratio: 1;
+    margin: -85% 0 0 -85%;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgb(242 169 0 / 0.18) 0deg 5deg,
+      rgb(242 169 0 / 0) 5deg 15deg
+    );
+    -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 68%);
+    mask-image: radial-gradient(circle, #000 25%, transparent 68%);
+    animation: girar 90s linear infinite;
+  }
+  .posavasos {
+    position: absolute;
+    inset: 9% 6% 4% 6%;
+    border-radius: 50%;
+    background: theme("colors.senf");
+    box-shadow:
+      inset 0 0 0 10px theme("colors.senf"),
+      inset 0 0 0 13px theme("colors.kohle.DEFAULT"),
+      0 0 0 6px theme("colors.kohle.DEFAULT"),
+      0 0 0 9px theme("colors.senf"),
+      0 30px 80px rgb(242 169 0 / 0.25);
+  }
+  .anillo {
+    position: absolute;
+    left: 6%;
+    top: 9%;
+    width: 88%;
+    height: 87%;
+    animation: girar 40s linear infinite reverse;
+  }
+  /* Deja salir el sombrero y las manos, y corta la cintura con la forma del círculo */
+  .recorte {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(
+      -10% -40%, 110% -40%, 110% 85%, 79.2% 85%, 72% 90.2%, 65% 93.4%, 57.6% 95.3%, 50% 96%,
+      42.4% 95.3%, 35% 93.4%, 28% 90.2%, 20.8% 85%, -10% 85%
+    );
+  }
+  .mascota {
+    position: absolute;
+    left: -2%;
+    bottom: 3%;
+    width: 104%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(10px 12px 0 rgb(0 0 0 / 0.35));
+  }
+  .cinta {
+    animation: correr 42s linear infinite;
+  }
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes subir {
+    from {
+      transform: translateY(135%);
+    }
+  }
+  @keyframes entrar {
+    from {
+      opacity: 0;
+      transform: scale(0.85) translateY(40px);
+    }
+  }
+  @keyframes correr {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .linea > span,
+    .aparece,
+    .escena,
+    .rayos,
+    .anillo,
+    .cinta {
+      animation: none;
+    }
+  }
+</style>

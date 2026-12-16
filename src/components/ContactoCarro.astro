@@ -1,0 +1,19 @@
+---
+// Botones para cotizar el carro (WhatsApp, llamada y correo). Van sobre fondos oscuros
+import Boton from "./Boton.astro";
+import { CARRO_CORREO, CARRO_TELEFONO, CARRO_WHATSAPP } from "../lib/carro";
+
+interface Props {
+  /** Estilo del botón de WhatsApp */
+  destacado?: "principal" | "claro";
+  class?: string;
+}
+
+const { destacado = "claro", class: clase } = Astro.props;
+---
+
+<div class:list={["flex flex-wrap gap-3", clase]}>
+  <Boton href={CARRO_WHATSAPP} target="_blank" rel="noopener" variante={destacado}>Cotizar por WhatsApp</Boton>
+  <Boton href={CARRO_TELEFONO} variante="borde-claro">Llámanos</Boton>
+  <Boton href={CARRO_CORREO} variante="borde-claro">Enviar correo</Boton>
+</div>

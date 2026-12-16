@@ -1,0 +1,4 @@
+/* Rombos bávaros (senf y kohle de tailwind.config.mjs) */
+.rombos {
+  background: conic-gradient(from -45deg, #f2a900 90deg, #1a1310 0 180deg, #f2a900 0 270deg, #1a1310 0) 0 0 / 36px 48px;
+}

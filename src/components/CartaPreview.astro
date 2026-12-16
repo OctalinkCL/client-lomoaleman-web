@@ -1,0 +1,129 @@
+---
+import menuData from "../data/menu.json";
+import { prepararItem } from "../lib/carta";
+import Boton from "./Boton.astro";
+import CartaPlatos from "./CartaPlatos.astro";
+import Contenedor from "./Contenedor.astro";
+import Pastilla from "./Pastilla.astro";
+import TituloSeccion from "./TituloSeccion.astro";
+
+// Adelanto de la carta: qué platos mostrar de cada sección. Precios y descripciones salen de menu.json
+const destacados = [
+  {
+    id: "casa",
+    seccion: "Sandwichs de la casa",
+    titulo: "Sándwiches de la casa",
+    platos: ["Alemán", "Germano", "La Martina", "Torre Alemana", "Chiguayante", "Cebollín"],
+  },
+  {
+    id: "completos",
+    seccion: "Completos",
+    titulo: "Completos",
+    platos: ["Alemán", "Germano", "Tradicional", "Italiano", "Dinámico", "As"],
+  },
+  {
+    id: "burgers",
+    seccion: "Hamburguesas",
+    titulo: "Hamburguesas",
+    platos: ["Alemana", "Kansas", "Texas", "Avocado", "Bacon", "La Big Gorda"],
+  },
+  {
+    id: "compartir",
+    seccion: "Para Compartir",
+    titulo: "Para compartir",
+    platos: ["Chorrillanas", "Pichanga", "Papas Mechada", "Papas Champiñón", "Papas Marinas", "Canasto Frito"],
+  },
+];
+
+const menu = menuData as any[];
+// En el adelanto los tamaños se resumen en un "desde"
+const resumir = (item: any) => {
+  const plato = prepararItem(item);
+  if (!plato.variantes.length) return plato;
+  return { ...plato, precio: `desde ${plato.variantes[0].precio}`, variantes: [] };
+};
+
+const categorias = destacados.map((categoria) => {
+  const items = menu.find((s) => s.title === categoria.seccion && !s.disabled)?.items ?? [];
+  return {
+    ...categoria,
+    items: categoria.platos
+      .map((nombre) => items.find((i: any) => i.name === nombre && !i.disabled))
+      .filter(Boolean)
+      .map(resumir),
+  };
+});
+const totalSecciones = menu.filter((s) => !s.disabled).length;
+---
+
+<section class="bg-creme">
+  <Contenedor class="py-16 lg:py-24">
+    <div class="flex flex-wrap justify-between items-end gap-6">
+      <div>
+        <TituloSeccion antetitulo="Speisekarte · La carta" class="text-5xl sm:text-6xl lg:text-[88px]">
+          ¿Qué se te antoja?
+        </TituloSeccion>
+      </div>
+      <p class="max-w-sm text-base leading-relaxed text-cafe">
+        Sándwiches con mechada, pollo, churrasco, lomo cerdo ahumado o lomo centro.
+      </p>
+    </div>
+
+    <div role="tablist" aria-label="Categorías de la carta" class="mt-10 flex flex-wrap gap-2 pb-5 border-b-[3px] border-senf">
+      {
+        categorias.map((categoria, i) => (
+          <Pastilla
+            role="tab"
+            id={`tab-${categoria.id}`}
+            aria-controls={`panel-${categoria.id}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {categoria.titulo}
+          </Pastilla>
+        ))
+      }
+    </div>
+
+    {
+      categorias.map((categoria, i) => (
+        <div role="tabpanel" id={`panel-${categoria.id}`} aria-labelledby={`tab-${categoria.id}`} hidden={i !== 0}>
+          <div class="mt-2">
+            <CartaPlatos items={categoria.items} />
+          </div>
+        </div>
+      ))
+    }
+
+    <div class="mt-11 flex flex-wrap justify-between items-center gap-5">
+      <p class="font-mono text-[13px] text-cafe">
+        Un adelanto. La carta completa tiene {totalSecciones} categorías.
+      </p>
+      <Boton href="/carta" variante="oscuro">Ver más →</Boton>
+    </div>
+  </Contenedor>
+</section>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+
+  const select = (tab: HTMLButtonElement) => {
+    tabs.forEach((t) => {
+      const active = t === tab;
+      t.setAttribute("aria-selected", String(active));
+      t.tabIndex = active ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")!)!.hidden = !active;
+    });
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (event) => {
+      const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+</script>

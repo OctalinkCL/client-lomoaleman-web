@@ -1,57 +1,58 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import Button from "../components/Button.astro";
-
-const title = "Carro Lomo Alemán";
+import BandaAccion from "../components/BandaAccion.astro";
+import ContactoCarro from "../components/ContactoCarro.astro";
+import Contenedor from "../components/Contenedor.astro";
+import PortadaPagina from "../components/PortadaPagina.astro";
+import Tarjeta from "../components/Tarjeta.astro";
+import TituloSeccion from "../components/TituloSeccion.astro";
+import { CARRO_FOTOS, CARRO_WHATSAPP } from "../lib/carro";
 ---
 
-<Layout title="Cotización Carro - Lomo Alemán">
+<Layout title="Cotización Carro - Lomo Alemán" pieSinMargen>
   <main>
-    <div class="container mx-auto px-4 lg:px-0">
-      <div
-        class="grid grid-cols-1 lg:grid-cols-2 lg:gap-12 lg:content-center lg:mt-12"
-      >
-        <!-- left -->
-        <div class="left">
-          <h1 class="text-4xl font-bold my-12">{title}</h1>
-          <p class="text-xl font-medium mb-3">Cotiza nuestro Foodcart</p>
-          <p>
-            Ahora puedes cotizar nuestro carrito para eventos especiales,
-            contáctanos.
-          </p>
-        </div>
-
-        <!-- right -->
-        <div class="right lg:flex lg:flex-col lg:justify-end mt-6 lg:mt-0">
-          <Button title="Llámanos" href="tel:+56942760766" />
-          <span class="block mt-5"></span>
-          <Button
-            title="Cotizar por Whastapp"
-            href="https://wa.me/+56942760766/?text=Hola,%20quiero%20cotizar%20un%20carro"
-          />
-          <span class="block mt-5"></span>
-          <Button title="Enviar Correo" href="mailto:contacto@lomoaleman.cl" />
-        </div>
+    <PortadaPagina acento="Für dein Fest" tamano="text-6xl lg:text-[132px]">
+      <Fragment slot="titulo">Lleva el carro<br /><span class="text-senf">a tu fiesta.</span></Fragment>
+      <div slot="abajo" class="mt-8">
+        <p class="max-w-md text-lg leading-relaxed text-creme-oscuro">
+          Cotiza nuestro carrito para eventos especiales. Contáctanos por el canal que prefieras.
+        </p>
+        <ContactoCarro destacado="principal" class="mt-6" />
       </div>
+    </PortadaPagina>
 
-      <!-- bento -->
-      <ul class="grid grid-cols-1 gap-4 mt-12 | lg:grid-cols-4">
-        <li class="bg-slate-200 lg:col-span-2 lg:row-span-2">
-          <img src="/cotiza/1.webp" class="h-full object-cover" alt="image" />
-        </li>
-        <li class="bg-slate-200">
-          <img src="/cotiza/2.webp" class="h-full object-cover" alt="image" />
-        </li>
-        <li class="bg-slate-200">
-          <img src="/cotiza/3.webp" class="h-full object-cover" alt="image" />
-        </li>
-        <li class="bg-slate-200">
-          <img src="/cotiza/4.webp" class="h-full object-cover" alt="image" />
-        </li>
-        <li class="bg-slate-200">
-          <img src="/cotiza/5.webp" class="h-full object-cover" alt="image" />
-        </li>
+    <div class="rombos h-6" aria-hidden="true"></div>
+
+    <Contenedor class="py-16 lg:py-24">
+      <TituloSeccion antetitulo="Foodcart · Eventos" class="text-5xl lg:text-[72px]">El carro en acción</TituloSeccion>
+      <ul class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        {
+          CARRO_FOTOS.map((foto, i) => (
+            <li class:list={[i === 0 && "col-span-2 lg:row-span-2"]}>
+              <Tarjeta class="overflow-hidden">
+                <Image
+                  src={foto.src}
+                  alt={foto.alt}
+                  widths={i === 0 ? [400, 640, 835, 1000] : [240, 360, 480, 582]}
+                  sizes={
+                    i === 0
+                      ? "(min-width: 1280px) 835px, (min-width: 1024px) 66vw, 100vw"
+                      : "(min-width: 1280px) 282px, (min-width: 1024px) 23vw, 45vw"
+                  }
+                  loading={i === 0 ? "eager" : "lazy"}
+                  class:list={[
+                    "w-full h-full object-cover",
+                    i === 0 ? "aspect-[1000/709] lg:aspect-auto lg:min-h-0 lg:flex-1 lg:basis-0" : "aspect-square",
+                  ]}
+                />
+              </Tarjeta>
+            </li>
+          ))
+        }
       </ul>
-    </div>
+    </Contenedor>
+
+    <BandaAccion titulo="¿Ya tienes fecha?" href={CARRO_WHATSAPP} boton="Cotiza tu carro →" />
   </main>
 </Layout>

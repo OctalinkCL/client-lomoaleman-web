@@ -1,0 +1,40 @@
+---
+// Botón del diseño nuevo: es un enlace si recibe href, si no un <button>
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"a">, "type"> {
+  variante?: "principal" | "plano" | "oscuro" | "claro" | "borde-claro" | "borde-oscuro";
+  talla?: "sm" | "md";
+  type?: "button" | "submit";
+}
+
+const { variante = "principal", talla = "md", class: clase, type = "button", ...resto } = Astro.props;
+
+const variantes = {
+  principal: "border-senf bg-senf text-kohle shadow-[5px_5px_0_theme(colors.rot)] hover:bg-creme hover:border-creme",
+  plano: "border-senf bg-senf text-kohle hover:bg-creme hover:border-creme",
+  oscuro: "border-kohle bg-kohle text-creme shadow-[5px_5px_0_theme(colors.senf)] hover:bg-rot hover:border-rot",
+  claro: "border-creme bg-creme text-kohle hover:bg-senf hover:border-senf",
+  "borde-claro": "border-creme hover:bg-creme hover:text-kohle",
+  "borde-oscuro": "border-kohle hover:bg-kohle hover:text-creme",
+};
+const tallas = {
+  sm: "text-xs px-3 py-2.5",
+  md: "text-sm sm:text-[15px] px-6 py-3.5",
+};
+
+const Etiqueta = resto.href ? "a" : "button";
+---
+
+<Etiqueta
+  class:list={[
+    "inline-block [&[hidden]]:hidden text-center whitespace-nowrap font-mono font-semibold uppercase tracking-wider border-2 transition",
+    variantes[variante],
+    tallas[talla],
+    clase,
+  ]}
+  type={resto.href ? undefined : type}
+  {...resto}
+>
+  <slot />
+</Etiqueta>

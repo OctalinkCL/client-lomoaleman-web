@@ -1,42 +1,46 @@
 ---
 import Analytics from "@vercel/analytics/astro";
 
+// Fuentes (Fontsource). El navegador solo descarga las que se usan en la página.
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/big-shoulders-display";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
+import "@fontsource/germania-one";
+import "../styles/rombos.css";
+// Las dos fuentes del primer pantallazo se precargan para que el texto no salte al llegar
+import fuenteTitulos from "@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2?url";
+import fuenteTexto from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
+
 import AppHeader from "@components/AppHeader.astro";
 import AppFooter from "@components/AppFooter.astro";
-// import DialogHome from "@components/DialogHome.astro";
 
 interface Props {
   title: string;
+  /** Pega el pie a la última sección (para páginas que terminan en un bloque de color) */
+  pieSinMargen?: boolean;
 }
 
-const { title } = Astro.props;
-const version = import.meta.env.BUILD_VERSION || Date.now();
+const { title, pieSinMargen } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Astro description" />
+    <meta name="description" content="Lomo Alemán, sandwichería y delivery. Revisa la carta y encuentra tu local en Concepción y alrededores." />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.png" />
+    <meta name="theme-color" content="#1A1310" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <!-- STYLES_DOC -->
-    <link rel="stylesheet" href={`style.css?v=${version}`} />
+    <link rel="preload" href={fuenteTitulos} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fuenteTexto} as="font" type="font/woff2" crossorigin />
   </head>
-  <body>
+  <body class="bg-creme text-kohle">
     <AppHeader />
     <slot />
-    <!-- <DialogHome /> -->
-    <AppFooter />
+    <AppFooter sinMargen={pieSinMargen} />
     <Analytics />
   </body>
 </html>
-
-<style is:global>
-  body {
-    color: white;
-    background-color: black;
-  }
-</style>

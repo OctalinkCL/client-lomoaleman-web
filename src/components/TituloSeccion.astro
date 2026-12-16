@@ -1,0 +1,19 @@
+---
+// Antetítulo en mono + titular en mayúsculas
+interface Props {
+  antetitulo: string;
+  /** Color del antetítulo según el fondo */
+  color?: string;
+  /** Tamaño del titular */
+  class?: string;
+}
+
+const { antetitulo, color = "text-rot", class: clase = "text-5xl lg:text-[88px]" } = Astro.props;
+---
+
+<p class:list={["mb-4 font-mono text-[13px] font-semibold uppercase tracking-widest", color]}>
+  {antetitulo}
+</p>
+<h2 class:list={["font-display font-black uppercase leading-[0.95]", clase]}>
+  <slot />
+</h2>

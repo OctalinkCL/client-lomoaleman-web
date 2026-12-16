@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import ContactoCarro from "./ContactoCarro.astro";
+import Contenedor from "./Contenedor.astro";
+import TituloSeccion from "./TituloSeccion.astro";
+import { CARRO_FOTOS } from "../lib/carro";
+---
+
+<section class="bg-rot text-creme">
+  <Contenedor class="py-16 lg:py-24 grid items-center gap-12 lg:grid-cols-2">
+    <div>
+      <TituloSeccion antetitulo="Foodcart · Eventos" color="text-creme-oscuro" class="text-6xl lg:text-[88px]">
+        Lleva el carro<br />a tu fiesta.
+      </TituloSeccion>
+      <p class="mt-6 max-w-md text-lg leading-relaxed">
+        Cotiza nuestro carrito para eventos especiales. Contáctanos por el canal que prefieras.
+      </p>
+      <ContactoCarro class="mt-8" />
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      {
+        CARRO_FOTOS.slice(0, 3).map((foto, i) => (
+          <Image
+            src={foto.src}
+            alt={foto.alt}
+            widths={i === 0 ? [400, 640, 800, 1000] : [240, 360, 480, 582]}
+            sizes={
+              i === 0
+                ? "(min-width: 1280px) 584px, (min-width: 1024px) 46vw, 100vw"
+                : "(min-width: 1280px) 286px, (min-width: 1024px) 23vw, 45vw"
+            }
+            loading="lazy"
+            class:list={["w-full object-cover", i === 0 ? "col-span-2 aspect-video" : "aspect-[4/3]"]}
+          />
+        ))
+      }
+    </div>
+  </Contenedor>
+</section>

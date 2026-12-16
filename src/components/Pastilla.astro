@@ -1,0 +1,32 @@
+---
+// Pastilla redondeada para filtrar o cambiar de sección. Enlace si recibe href.
+// Se marca activa con aria-selected, aria-pressed o aria-current="true"
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"a">, "type"> {
+  /** Color del fondo sobre el que está */
+  fondo?: "claro" | "oscuro";
+}
+
+const { fondo = "claro", class: clase, ...resto } = Astro.props;
+
+const fondos = {
+  claro:
+    "text-[13px] uppercase tracking-wide py-2.5 border-kohle aria-selected:bg-kohle aria-selected:text-senf aria-[current=true]:bg-kohle aria-[current=true]:text-senf",
+  oscuro: "text-xs py-2.5 border-cafe hover:border-senf aria-pressed:bg-senf aria-pressed:border-senf aria-pressed:text-kohle",
+};
+
+const Etiqueta = resto.href ? "a" : "button";
+---
+
+<Etiqueta
+  class:list={[
+    "flex-none font-mono font-semibold px-4 border-2 rounded-full transition",
+    fondos[fondo],
+    clase,
+  ]}
+  type={resto.href ? undefined : "button"}
+  {...resto}
+>
+  <slot />
+</Etiqueta>

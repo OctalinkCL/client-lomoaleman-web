@@ -1,0 +1,39 @@
+---
+interface Props {
+  items: {
+    nombre: string;
+    descripcion: string;
+    precio: string;
+    variantes: { nombre: string; precio: string }[];
+  }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-16">
+  {
+    items.map((item) => (
+      <li class="min-w-0 py-4 border-b border-dashed border-creme-linea">
+        <div class="flex items-baseline gap-3">
+          <h3 class="font-bold text-lg sm:text-xl">{item.nombre}</h3>
+          <span class="flex-1 border-b-2 border-dotted border-creme-linea" aria-hidden="true" />
+          {item.precio && (
+            <span class="font-mono font-semibold text-base text-rot whitespace-nowrap">{item.precio}</span>
+          )}
+        </div>
+        {item.descripcion && <p class="mt-1 text-[15px] leading-snug text-cafe">{item.descripcion}</p>}
+        {item.variantes.length > 0 && (
+          <ul class="mt-2.5 flex flex-wrap gap-2">
+            {item.variantes.map((variante) => (
+              <li class="font-mono text-[13px] px-2.5 py-1.5 border-[1.5px] border-kohle bg-creme-claro">
+                <span class="text-cafe">{variante.nombre}</span>{" "}
+                <b class="text-rot">{variante.precio}</b>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))
+  }
+</ul>

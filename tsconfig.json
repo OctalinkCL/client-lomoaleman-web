@@ -4,10 +4,7 @@
     "baseUrl": ".",
     "paths": {
       "@components/*": ["src/components/*"],
-      "@layouts/*": ["src/layouts/*"],
-      "@assets/*": ["src/assets/*"],
-      "@data/*": ["src/data/*"],
-      "@lib/*": ["src/lib/*"],
+      "@layouts/*": ["src/layouts/*"]
     }
   }
 }
