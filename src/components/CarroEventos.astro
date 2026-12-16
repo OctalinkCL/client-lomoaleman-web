@@ -1,4 +1,8 @@
 ---
+import Boton from "./Boton.astro";
+import Contenedor from "./Contenedor.astro";
+import TituloSeccion from "./TituloSeccion.astro";
+
 const contactos = [
   { texto: "Cotizar por WhatsApp", href: "https://wa.me/56942760766?text=Hola,%20quiero%20cotizar%20un%20carro", principal: true },
   { texto: "Llámanos", href: "tel:+56942760766" },
@@ -7,29 +11,25 @@ const contactos = [
 ---
 
 <section class="bg-rot text-creme">
-  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24 grid items-center gap-12 lg:grid-cols-2">
+  <Contenedor class="py-16 lg:py-24 grid items-center gap-12 lg:grid-cols-2">
     <div>
-      <p class="mb-4 font-mono text-[13px] font-semibold uppercase tracking-widest text-creme-oscuro">
-        Foodcart · Eventos
-      </p>
-      <h2 class="font-display font-black uppercase leading-[0.95] text-6xl lg:text-[88px]">
+      <TituloSeccion antetitulo="Foodcart · Eventos" color="text-creme-oscuro" class="text-6xl lg:text-[88px]">
         Lleva el carro<br />a tu fiesta.
-      </h2>
+      </TituloSeccion>
       <p class="mt-6 max-w-md text-lg leading-relaxed">
         Cotiza nuestro carrito para eventos especiales. Contáctanos por el canal que prefieras.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         {
           contactos.map((contacto) => (
-            <a
+            <Boton
               href={contacto.href}
               target={contacto.href.startsWith("https") ? "_blank" : undefined}
               rel={contacto.href.startsWith("https") ? "noopener" : undefined}
-              class="font-mono font-semibold uppercase tracking-wider text-sm px-5 py-3.5 border-2 border-creme transition"
-              class:list={contacto.principal ? "bg-creme text-kohle hover:bg-senf hover:border-senf" : "hover:bg-creme hover:text-kohle"}
+              variante={contacto.principal ? "claro" : "borde-claro"}
             >
               {contacto.texto}
-            </a>
+            </Boton>
           ))
         }
       </div>
@@ -40,5 +40,5 @@ const contactos = [
       <img src="/cotiza/2.webp" alt="Carro Lomo Alemán atendiendo en una fiesta" width="582" height="600" loading="lazy" class="w-full aspect-[4/3] object-cover" />
       <img src="/cotiza/3.webp" alt="Preparación de pedidos en el carro Lomo Alemán" width="582" height="600" loading="lazy" class="w-full aspect-[4/3] object-cover" />
     </div>
-  </div>
+  </Contenedor>
 </section>

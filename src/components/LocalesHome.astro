@@ -1,30 +1,26 @@
 ---
 import { branches } from "../lib/branches";
+import Boton from "./Boton.astro";
+import Contenedor from "./Contenedor.astro";
+import Pastilla from "./Pastilla.astro";
+import TituloSeccion from "./TituloSeccion.astro";
 
 const VISIBLES = 8;
 const comunas = ["Concepción", "Penco", "San Pedro", "Hualpén", "Lota"];
 ---
 
 <section id="locales" class="bg-kohle text-creme scroll-mt-16">
-  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24 flex flex-col lg:flex-row gap-12 lg:gap-14">
+  <Contenedor class="py-16 lg:py-24 flex flex-col lg:flex-row gap-12 lg:gap-14">
     <div class="lg:w-[400px] lg:shrink-0">
-      <p class="mb-4 font-mono text-[13px] font-semibold uppercase tracking-widest text-senf">
-        Standorte · Locales
-      </p>
-      <h2 class="font-display font-black uppercase leading-[0.95] text-6xl lg:text-[74px]">
+      <TituloSeccion antetitulo="Standorte · Locales" color="text-senf" class="text-6xl lg:text-[74px]">
         {branches.length} locales.<br /><span class="text-senf">Elige el tuyo.</span>
-      </h2>
+      </TituloSeccion>
       <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar por comuna">
         {
           comunas.map((comuna) => (
-            <button
-              type="button"
-              data-comuna={comuna}
-              aria-pressed="false"
-              class="font-mono text-xs px-4 py-2.5 border-[1.5px] border-cafe rounded-full transition hover:border-senf aria-pressed:bg-senf aria-pressed:border-senf aria-pressed:text-kohle"
-            >
+            <Pastilla fondo="oscuro" data-comuna={comuna} aria-pressed="false">
               {comuna}
-            </button>
+            </Pastilla>
           ))
         }
       </div>
@@ -47,13 +43,9 @@ const comunas = ["Concepción", "Penco", "San Pedro", "Hualpén", "Lota"];
                   </h3>
                   <p class="mt-1 sm:mt-0 font-mono text-xs sm:text-[13px] text-arena-oscura">{branch.address}</p>
                 </div>
-                <a
-                  href={`/local/${branch.slug}`}
-                  aria-label={`Pedir en ${branch.name}`}
-                  class="shrink-0 font-mono font-semibold uppercase tracking-wider text-xs px-3 sm:px-4 py-3 bg-senf text-kohle hover:bg-creme transition"
-                >
+                <Boton href={`/local/${branch.slug}`} aria-label={`Pedir en ${branch.name}`} variante="plano" talla="sm" class="shrink-0">
                   Pedir →
-                </a>
+                </Boton>
               </div>
             </li>
           ))
@@ -68,7 +60,7 @@ const comunas = ["Concepción", "Penco", "San Pedro", "Hualpén", "Lota"];
         Ver los {branches.length} locales →
       </button>
     </div>
-  </div>
+  </Contenedor>
 </section>
 
 <script>

@@ -1,4 +1,5 @@
 ---
+import Contenedor from "./Contenedor.astro";
 import { branches } from "../lib/branches";
 
 const { sinMargen = false } = Astro.props;
@@ -7,7 +8,7 @@ const { sinMargen = false } = Astro.props;
 <footer class="bg-kohle text-creme" class:list={{ "mt-12": !sinMargen }}>
   <div class="rombos h-6" aria-hidden="true"></div>
 
-  <div class="max-w-7xl mx-auto px-5 lg:px-8 pt-16 pb-10 flex flex-col gap-10 lg:flex-row lg:gap-12">
+  <Contenedor class="pt-16 pb-10 flex flex-col gap-10 lg:flex-row lg:gap-12">
     <div class="lg:w-64 lg:shrink-0">
       <img
         src="/img/logo_text.svg"
@@ -31,9 +32,9 @@ const { sinMargen = false } = Astro.props;
         ))
       }
     </ul>
-  </div>
+  </Contenedor>
 
-  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+  <Contenedor>
     <div class="border-t border-dashed border-kohle-linea py-6 flex flex-wrap justify-between gap-3 font-mono text-xs text-arena-oscura">
       <span>© Lomo Alemán · Sandwichería y Delivery</span>
       <div class="flex flex-wrap gap-5">
@@ -66,5 +67,5 @@ const { sinMargen = false } = Astro.props;
         </a>
       </p>
     </div>
-  </div>
+  </Contenedor>
 </footer>

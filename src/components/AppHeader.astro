@@ -1,6 +1,7 @@
 ---
 import MenuIcon from "@lucide/astro/icons/menu";
 import Instagram from "@lucide/astro/icons/instagram";
+import Boton from "@components/Boton.astro";
 import AppNavigation from "@components/AppNavigation.astro";
 ---
 
@@ -38,12 +39,7 @@ import AppNavigation from "@components/AppNavigation.astro";
       <Instagram size={22} />
     </a>
 
-    <a
-      href="/#locales"
-      class="font-mono font-semibold uppercase tracking-wider whitespace-nowrap text-xs lg:text-sm px-3 py-3 lg:px-5 bg-senf text-kohle shadow-[4px_4px_0_theme(colors.rot)] hover:bg-creme transition"
-    >
-      Pedir ahora
-    </a>
+    <Boton href="/#locales" talla="sm" class="lg:text-sm lg:px-5">Pedir ahora</Boton>
 
     <button
       id="menu-button"

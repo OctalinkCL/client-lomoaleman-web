@@ -1,5 +1,11 @@
 ---
 import menuData from "../data/menu.json";
+import { prepararItem } from "../lib/carta";
+import Boton from "./Boton.astro";
+import CartaPlatos from "./CartaPlatos.astro";
+import Contenedor from "./Contenedor.astro";
+import Pastilla from "./Pastilla.astro";
+import TituloSeccion from "./TituloSeccion.astro";
 
 // Adelanto de la carta: qué platos mostrar de cada sección. Precios y descripciones salen de menu.json
 const destacados = [
@@ -30,11 +36,12 @@ const destacados = [
 ];
 
 const menu = menuData as any[];
-const pesos = (valor: number) => "$" + valor.toLocaleString("es-CL");
-const precio = (item: any) =>
-  item.variants?.length
-    ? "desde " + pesos(Math.min(...item.variants.map((v: any) => v.price)))
-    : pesos(item.basePrice);
+// En el adelanto los tamaños se resumen en un "desde"
+const resumir = (item: any) => {
+  const plato = prepararItem(item);
+  if (!plato.variantes.length) return plato;
+  return { ...plato, precio: `desde ${plato.variantes[0].precio}`, variantes: [] };
+};
 
 const categorias = destacados.map((categoria) => {
   const items = menu.find((s) => s.title === categoria.seccion && !s.disabled)?.items ?? [];
@@ -42,22 +49,20 @@ const categorias = destacados.map((categoria) => {
     ...categoria,
     items: categoria.platos
       .map((nombre) => items.find((i: any) => i.name === nombre && !i.disabled))
-      .filter(Boolean),
+      .filter(Boolean)
+      .map(resumir),
   };
 });
 const totalSecciones = menu.filter((s) => !s.disabled).length;
 ---
 
 <section class="bg-creme">
-  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
+  <Contenedor class="py-16 lg:py-24">
     <div class="flex flex-wrap justify-between items-end gap-6">
       <div>
-        <p class="mb-4 font-mono text-[13px] font-semibold uppercase tracking-widest text-rot">
-          Speisekarte · La carta
-        </p>
-        <h2 class="font-display font-black uppercase leading-none text-5xl sm:text-6xl lg:text-[88px]">
+        <TituloSeccion antetitulo="Speisekarte · La carta" class="text-5xl sm:text-6xl lg:text-[88px]">
           ¿Qué se te antoja?
-        </h2>
+        </TituloSeccion>
       </div>
       <p class="max-w-sm text-base leading-relaxed text-cafe">
         Sándwiches con mechada, pollo, churrasco, lomo cerdo ahumado o lomo centro.
@@ -67,17 +72,15 @@ const totalSecciones = menu.filter((s) => !s.disabled).length;
     <div role="tablist" aria-label="Categorías de la carta" class="mt-10 flex flex-wrap gap-2 pb-5 border-b-[3px] border-senf">
       {
         categorias.map((categoria, i) => (
-          <button
-            type="button"
+          <Pastilla
             role="tab"
             id={`tab-${categoria.id}`}
             aria-controls={`panel-${categoria.id}`}
             aria-selected={i === 0 ? "true" : "false"}
             tabindex={i === 0 ? 0 : -1}
-            class="font-mono text-[13px] font-semibold uppercase tracking-wider px-4 py-3 border-2 border-kohle rounded-full transition aria-selected:bg-kohle aria-selected:text-senf"
           >
             {categoria.titulo}
-          </button>
+          </Pastilla>
         ))
       }
     </div>
@@ -85,18 +88,9 @@ const totalSecciones = menu.filter((s) => !s.disabled).length;
     {
       categorias.map((categoria, i) => (
         <div role="tabpanel" id={`panel-${categoria.id}`} aria-labelledby={`tab-${categoria.id}`} hidden={i !== 0}>
-          <ul class="mt-2 grid grid-cols-1 lg:grid-cols-2 lg:gap-x-16">
-            {categoria.items.map((item: any) => (
-              <li class="py-4 border-b border-dashed border-creme-linea min-w-0">
-                <div class="flex items-baseline gap-3">
-                  <h3 class="font-bold text-lg sm:text-xl">{item.name}</h3>
-                  <span class="flex-1 border-b-2 border-dotted border-creme-linea" aria-hidden="true" />
-                  <span class="font-mono font-semibold text-base text-rot whitespace-nowrap">{precio(item)}</span>
-                </div>
-                {item.description && <p class="mt-1 text-[15px] leading-snug text-cafe">{item.description}</p>}
-              </li>
-            ))}
-          </ul>
+          <div class="mt-2">
+            <CartaPlatos items={categoria.items} />
+          </div>
         </div>
       ))
     }
@@ -105,14 +99,9 @@ const totalSecciones = menu.filter((s) => !s.disabled).length;
       <p class="font-mono text-[13px] text-cafe">
         Un adelanto. La carta completa tiene {totalSecciones} categorías.
       </p>
-      <a
-        href="/carta"
-        class="font-mono font-semibold uppercase tracking-wider text-[15px] px-7 py-4 bg-kohle text-creme shadow-[5px_5px_0_theme(colors.senf)] hover:bg-rot transition"
-      >
-        Ver más →
-      </a>
+      <Boton href="/carta" variante="oscuro">Ver más →</Boton>
     </div>
-  </div>
+  </Contenedor>
 </section>
 
 <script>

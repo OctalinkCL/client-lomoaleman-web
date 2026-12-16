@@ -1,4 +1,6 @@
 ---
+import Boton from "./Boton.astro";
+import Contenedor from "./Contenedor.astro";
 import { branches } from "../lib/branches";
 
 const titular = [
@@ -9,13 +11,10 @@ const titular = [
 const palabras = ["Chucrut", "Rotkohl", "Pepinillo dill", "Mostaza miel", "Lomo ahumado", "Prost!"];
 // Cada mitad de la cinta debe ser más ancha que la pantalla para que no se vea el corte
 const cinta = [...palabras, ...palabras, ...palabras].join(" ✦ ") + " ✦ ";
-
-const boton =
-  "font-mono font-semibold uppercase tracking-wider text-sm sm:text-[15px] px-6 sm:px-7 transition";
 ---
 
 <section class="relative overflow-hidden bg-kohle text-creme">
-  <div class="max-w-7xl mx-auto px-5 lg:px-8 pt-6 pb-14 lg:pb-16">
+  <Contenedor class="pt-6 pb-14 lg:pb-16">
     <div
       class="flex flex-wrap justify-between gap-x-6 gap-y-2 pb-3 border-b border-dashed border-kohle-linea font-mono text-xs sm:text-[13px] uppercase tracking-widest text-arena-oscura"
     >
@@ -43,12 +42,8 @@ const boton =
           WhatsApp.
         </p>
         <div class="mt-8 flex flex-wrap gap-4">
-          <a href="#locales" class:list={[boton, "py-4 bg-senf text-kohle shadow-[5px_5px_0_theme(colors.rot)] hover:bg-creme"]}>
-            Pedir ahora
-          </a>
-          <a href="/carta" class:list={[boton, "py-[14px] border-2 border-creme hover:bg-creme hover:text-kohle"]}>
-            Ver la carta
-          </a>
+          <Boton href="#locales">Pedir ahora</Boton>
+          <Boton href="/carta" variante="borde-claro">Ver la carta</Boton>
         </div>
       </div>
 
@@ -83,7 +78,7 @@ const boton =
         </div>
       </div>
     </div>
-  </div>
+  </Contenedor>
 </section>
 
 <div class="overflow-hidden whitespace-nowrap py-3 lg:py-4 bg-senf text-kohle border-y-[3px] border-kohle">
