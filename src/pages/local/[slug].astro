@@ -23,12 +23,12 @@ const { branch } = Astro.props;
 
   <main>
     <div class="container mx-auto px-4 lg:px-0">
-      <h1 class="text-4xl font-bold my-12">{branch.name}</h1>
+      <h1 class="text-6xl font-display font-black uppercase leading-none my-12">{branch.name}</h1>
       <p class="text-xl font-medium mb-3">
         Lomo Alemán {branch.name} - Sandwichería Delivery
       </p>
 
-      <ul class="mb-9">
+      <ul class="mb-9 font-mono text-sm space-y-1">
         {branch.address && <li>{branch.address}</li>}
         {
           branch.phone ? (
@@ -36,7 +36,7 @@ const { branch } = Astro.props;
               Fono:{" "}
               <a
                 href={`tel:+${branch.phone}`}
-                class="hover:text-amber-600 transition underline underline-offset-2"
+                class="hover:text-rot transition underline underline-offset-2"
               >
                 +{branch.phone}
               </a>
@@ -49,7 +49,7 @@ const { branch } = Astro.props;
         <!-- instagram -->
         {
           branch.instagram && (
-            <a href={branch.instagram} target="_blank" class="flex border-2 rounded-md p-4 text-xl font-bold items-center justify-center | bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045]">
+            <a href={branch.instagram} target="_blank" class="flex border-2 rounded-md p-4 text-xl font-bold items-center justify-center text-white | bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045]">
               <Instagram class="me-3" />
               Siguenos en Instagram
             </a>

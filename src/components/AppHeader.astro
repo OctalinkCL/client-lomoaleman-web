@@ -5,7 +5,7 @@ import AppNavigation from "@components/AppNavigation.astro";
 ---
 
 <header
-  class="bg-black lg:bg-lomo lg:border-t-[20px] lg:border-black sticky top-0 z-50 border-b-2 border-zinc-800 lg:border-b-0"
+  class="bg-kohle text-creme sticky top-0 z-50 border-b-4 border-b-senf"
 >
   <div
     class="container header-app mx-auto lg:flex lg:items-center lg:justify-between lg:h-24"
@@ -20,7 +20,7 @@ import AppNavigation from "@components/AppNavigation.astro";
       </a>
       <button
         id="button"
-        class="lg:hidden bg-zinc-900 px-3 py-2 rounded"
+        class="lg:hidden bg-kohle-suave px-3 py-2 rounded"
         aria-label="Button nav"
       >
         <MenuIcon />
@@ -28,7 +28,7 @@ import AppNavigation from "@components/AppNavigation.astro";
     </div>
 
     <!-- navigation -->
-    <nav class="bg-zinc-900 lg:bg-transparent navigation hidden lg:block">
+    <nav class="bg-kohle-suave lg:bg-transparent navigation hidden lg:block">
       <AppNavigation title="Inicio" href="/" />
       <AppNavigation title="Carta Online" href="/carta" />
       <AppNavigation
@@ -46,7 +46,7 @@ import AppNavigation from "@components/AppNavigation.astro";
           href="https://www.instagram.com/lomoaleman/"
           target="_blank"
           aria-label="LomoAleman"
-          class="w-11 h-11 bg-amber-600 flex items-center justify-center rounded-full hover:bg-amber-900 transition"
+          class="w-11 h-11 bg-senf text-kohle flex items-center justify-center rounded-full hover:bg-rot hover:text-creme transition"
         >
           <Instagram />
         </a>

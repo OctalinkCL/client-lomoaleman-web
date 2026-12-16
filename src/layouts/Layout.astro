@@ -1,6 +1,13 @@
 ---
 import Analytics from "@vercel/analytics/astro";
 
+// Fuentes (Fontsource). El navegador solo descarga las que se usan en la página.
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/big-shoulders-display";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
+import "@fontsource/germania-one";
+
 import AppHeader from "@components/AppHeader.astro";
 import AppFooter from "@components/AppFooter.astro";
 // import DialogHome from "@components/DialogHome.astro";
@@ -19,13 +26,14 @@ const version = import.meta.env.BUILD_VERSION || Date.now();
     <meta charset="UTF-8" />
     <meta name="description" content="Astro description" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#1A1310" />
     <link rel="icon" type="image/svg+xml" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <!-- STYLES_DOC -->
     <link rel="stylesheet" href={`style.css?v=${version}`} />
   </head>
-  <body>
+  <body class="bg-creme text-kohle">
     <AppHeader />
     <slot />
     <!-- <DialogHome /> -->
@@ -33,10 +41,3 @@ const version = import.meta.env.BUILD_VERSION || Date.now();
     <Analytics />
   </body>
 </html>
-
-<style is:global>
-  body {
-    color: white;
-    background-color: black;
-  }
-</style>

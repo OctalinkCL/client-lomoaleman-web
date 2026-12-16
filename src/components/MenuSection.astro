@@ -2,33 +2,33 @@
 const { section } = Astro.props;
 ---
 
-<section class="break-inside-avoid mb-4 border-2 border-neutral-700 p-3 rounded">
+<section class="break-inside-avoid mb-4 border-2 border-kohle bg-creme-claro p-3 rounded">
   <header class="mb-4">
-    <h2 class="text-amber-600 text-2xl font-semibold">
+    <h2 class="text-rot text-3xl font-display font-black uppercase leading-none">
       {section.title}
     </h2>
-    <p class="text-neutral-400 text-xs">{section.subtitle}</p>
+    <p class="text-cafe text-xs mt-1">{section.subtitle}</p>
   </header>
   <ul class="grid gap-2">
     {section.items.map((item: any) => (
-      <li class="border-t border-neutral-900 border-dashed pt-1">
+      <li class="border-t border-creme-linea border-dashed pt-1">
         <div class="flex justify-between items-start gap-4">
-          <h3 class="text-base text-amber-500 font-semibold">
+          <h3 class="text-base text-kohle font-semibold">
             {item.name}
           </h3>
           {(!item.variants || item.variants.length === 0) && (
-            <p class="font-semibold">${item.basePrice}</p>
+            <p class="font-mono font-semibold text-rot">${item.basePrice}</p>
           )}
         </div>
         {item.description && (
-          <p class="text-neutral-400 text-xs">{item.description}</p>
+          <p class="text-cafe text-xs">{item.description}</p>
         )}
         {item.variants && item.variants.length > 0 && (
           <ul class="mt-1 space-y-0.5">
             {item.variants.map((variant: any) => (
               <li class="flex justify-between text-sm">
-                <span class="text-neutral-400">{variant.name}</span>
-                <span class="font-semibold">${variant.price}</span>
+                <span class="text-cafe">{variant.name}</span>
+                <span class="font-mono font-semibold text-rot">${variant.price}</span>
               </li>
             ))}
           </ul>

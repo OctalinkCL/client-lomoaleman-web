@@ -13,10 +13,10 @@ const { href, name, address } = Astro.props;
 <li class="link-card">
   <a
     href={href}
-    class="text-center border-2 rounded-md border-[#FFAA00] flex flex-col items-center min-h-44 justify-center p-6 hover:border-white transition hover:bg-gray-950"
+    class="text-center border-2 rounded-md border-kohle bg-creme-claro flex flex-col items-center min-h-44 justify-center p-6 hover:border-rot transition hover:bg-white"
   >
     <MapPin />
-    <h2 class="text-lg font-semibold uppercase my-3">{name}</h2>
-    {address && <p class="text-sm capitalize">{address}</p>}
+    <h2 class="text-3xl font-display font-black uppercase leading-none my-3">{name}</h2>
+    {address && <p class="font-mono text-xs capitalize">{address}</p>}
   </a>
 </li>

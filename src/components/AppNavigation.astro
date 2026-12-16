@@ -10,11 +10,11 @@ const isActive = Astro.url.pathname === href;
 ---
 
 <a
-  class="block animate-wiggle px-6 py-3 border-b font-medium border-zinc-800 | lg:inline-block lg:px-4 lg:py-2 lg:rounded-full lg:border-b-0 lg:font-bold lg:text-black lg:text-lg lg:hover:bg-amber-500 transition"
+  class="block animate-wiggle px-6 py-3 border-b font-medium border-kohle-linea | lg:inline-block lg:px-4 lg:py-2 lg:rounded-full lg:border-b-0 lg:font-bold lg:text-lg lg:hover:bg-senf lg:hover:text-kohle transition"
   href={href}
   aria-label={title}
   target={target}
-  class:list={isActive ? "bg-zinc-700 | lg:bg-amber-500" : ""}
+  class:list={isActive ? "bg-kohle-linea | lg:bg-senf lg:text-kohle" : ""}
 >
   {title}
 </a>
