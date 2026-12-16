@@ -1,7 +1,6 @@
 ---
-import branchesData from "../data/branches.json";
+import { branches } from "../lib/branches";
 
-const total = branchesData.filter((branch: any) => !branch.disabled).length;
 const titular = [
   { texto: "Sándwiches", delay: ".1s" },
   { texto: "con alma", delay: ".25s", destacado: true },
@@ -21,7 +20,7 @@ const boton =
       class="flex flex-wrap justify-between gap-x-6 gap-y-2 pb-3 border-b border-dashed border-kohle-linea font-mono text-xs sm:text-[13px] uppercase tracking-widest text-arena-oscura"
     >
       <span>Sandwichería · Delivery</span>
-      <span>Gran Concepción · {total} locales</span>
+      <span>Gran Concepción · {branches.length} locales</span>
       <span class="hidden sm:inline">Willkommen</span>
     </div>
 
@@ -121,7 +120,7 @@ const boton =
   }
   /* El tamaño sigue al ancho de la columna para que "Sándwiches" no se corte */
   .titular {
-    font-size: min(18.4cqw, 150px);
+    font-size: min(20cqw, 150px);
     line-height: 0.88;
   }
   /* El margen negativo deja sitio a las tildes dentro del recorte de la animación */

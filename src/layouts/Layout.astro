@@ -7,6 +7,7 @@ import "@fontsource-variable/big-shoulders-display";
 import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-mono/600.css";
 import "@fontsource/germania-one";
+import "../styles/rombos.css";
 
 import AppHeader from "@components/AppHeader.astro";
 import AppFooter from "@components/AppFooter.astro";
@@ -14,9 +15,11 @@ import AppFooter from "@components/AppFooter.astro";
 
 interface Props {
   title: string;
+  /** Pega el pie a la última sección (para páginas que terminan en un bloque de color) */
+  pieSinMargen?: boolean;
 }
 
-const { title } = Astro.props;
+const { title, pieSinMargen } = Astro.props;
 const version = import.meta.env.BUILD_VERSION || Date.now();
 ---
 
@@ -37,7 +40,7 @@ const version = import.meta.env.BUILD_VERSION || Date.now();
     <AppHeader />
     <slot />
     <!-- <DialogHome /> -->
-    <AppFooter />
+    <AppFooter sinMargen={pieSinMargen} />
     <Analytics />
   </body>
 </html>

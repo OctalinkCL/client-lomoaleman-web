@@ -1,0 +1,140 @@
+---
+import menuData from "../data/menu.json";
+
+// Adelanto de la carta: qué platos mostrar de cada sección. Precios y descripciones salen de menu.json
+const destacados = [
+  {
+    id: "casa",
+    seccion: "Sandwichs de la casa",
+    titulo: "Sándwiches de la casa",
+    platos: ["Alemán", "Germano", "La Martina", "Torre Alemana", "Chiguayante", "Cebollín"],
+  },
+  {
+    id: "completos",
+    seccion: "Completos",
+    titulo: "Completos",
+    platos: ["Alemán", "Germano", "Tradicional", "Italiano", "Dinámico", "As"],
+  },
+  {
+    id: "burgers",
+    seccion: "Hamburguesas",
+    titulo: "Hamburguesas",
+    platos: ["Alemana", "Kansas", "Texas", "Avocado", "Bacon", "La Big Gorda"],
+  },
+  {
+    id: "compartir",
+    seccion: "Para Compartir",
+    titulo: "Para compartir",
+    platos: ["Chorrillanas", "Pichanga", "Papas Mechada", "Papas Champiñón", "Papas Marinas", "Canasto Frito"],
+  },
+];
+
+const menu = menuData as any[];
+const pesos = (valor: number) => "$" + valor.toLocaleString("es-CL");
+const precio = (item: any) =>
+  item.variants?.length
+    ? "desde " + pesos(Math.min(...item.variants.map((v: any) => v.price)))
+    : pesos(item.basePrice);
+
+const categorias = destacados.map((categoria) => {
+  const items = menu.find((s) => s.title === categoria.seccion && !s.disabled)?.items ?? [];
+  return {
+    ...categoria,
+    items: categoria.platos
+      .map((nombre) => items.find((i: any) => i.name === nombre && !i.disabled))
+      .filter(Boolean),
+  };
+});
+const totalSecciones = menu.filter((s) => !s.disabled).length;
+---
+
+<section class="bg-creme">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
+    <div class="flex flex-wrap justify-between items-end gap-6">
+      <div>
+        <p class="mb-4 font-mono text-[13px] font-semibold uppercase tracking-widest text-rot">
+          Speisekarte · La carta
+        </p>
+        <h2 class="font-display font-black uppercase leading-none text-5xl sm:text-6xl lg:text-[88px]">
+          ¿Qué se te antoja?
+        </h2>
+      </div>
+      <p class="max-w-sm text-base leading-relaxed text-cafe">
+        Sándwiches con mechada, pollo, churrasco, lomo cerdo ahumado o lomo centro.
+      </p>
+    </div>
+
+    <div role="tablist" aria-label="Categorías de la carta" class="mt-10 flex flex-wrap gap-2 pb-5 border-b-[3px] border-senf">
+      {
+        categorias.map((categoria, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${categoria.id}`}
+            aria-controls={`panel-${categoria.id}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+            class="font-mono text-[13px] font-semibold uppercase tracking-wider px-4 py-3 border-2 border-kohle rounded-full transition aria-selected:bg-kohle aria-selected:text-senf"
+          >
+            {categoria.titulo}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      categorias.map((categoria, i) => (
+        <div role="tabpanel" id={`panel-${categoria.id}`} aria-labelledby={`tab-${categoria.id}`} hidden={i !== 0}>
+          <ul class="mt-2 grid grid-cols-1 lg:grid-cols-2 lg:gap-x-16">
+            {categoria.items.map((item: any) => (
+              <li class="py-4 border-b border-dashed border-creme-linea min-w-0">
+                <div class="flex items-baseline gap-3">
+                  <h3 class="font-bold text-lg sm:text-xl">{item.name}</h3>
+                  <span class="flex-1 border-b-2 border-dotted border-creme-linea" aria-hidden="true" />
+                  <span class="font-mono font-semibold text-base text-rot whitespace-nowrap">{precio(item)}</span>
+                </div>
+                {item.description && <p class="mt-1 text-[15px] leading-snug text-cafe">{item.description}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+
+    <div class="mt-11 flex flex-wrap justify-between items-center gap-5">
+      <p class="font-mono text-[13px] text-cafe">
+        Un adelanto. La carta completa tiene {totalSecciones} categorías.
+      </p>
+      <a
+        href="/carta"
+        class="font-mono font-semibold uppercase tracking-wider text-[15px] px-7 py-4 bg-kohle text-creme shadow-[5px_5px_0_theme(colors.senf)] hover:bg-rot transition"
+      >
+        Ver más →
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+
+  const select = (tab: HTMLButtonElement) => {
+    tabs.forEach((t) => {
+      const active = t === tab;
+      t.setAttribute("aria-selected", String(active));
+      t.tabIndex = active ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")!)!.hidden = !active;
+    });
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (event) => {
+      const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+</script>

@@ -1,115 +1,17 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import branchesData from "../data/branches.json";
-
 import Hero from "@components/Hero.astro";
-import Splide from "@components/Splide.astro";
-import Card from "@components/Card.astro";
-
-// Filtrar locales no disabled, ordenar por order
-const branches = branchesData
-  .filter((branch: any) => !branch.disabled)
-  .sort((a: any, b: any) => a.order - b.order);
+import CartaPreview from "@components/CartaPreview.astro";
+import LocalesHome from "@components/LocalesHome.astro";
+import CarroEventos from "@components/CarroEventos.astro";
 ---
 
-<Layout title="Lomo Alemán - Sandwichería y Delivery">
+<Layout title="Lomo Alemán - Sandwichería y Delivery" pieSinMargen>
   <main>
     <Hero />
-    <Splide />
-
-    <!-- Locales -->
-    <section id="locales" class="section-branches scroll-mt-24">
-      <div class="container mx-auto px-4 lg:px-0">
-        <!-- header -->
-        <header class="text-center">
-          <h3 class="text-5xl font-display font-black uppercase leading-none my-8">Locales</h3>
-        </header>
-        <!-- grid -->
-        {branches.length > 0 ? (
-          <ul class="grid grid-cols-1 gap-4 | lg:grid-cols-3 lg:gap-6">
-            {
-              branches.map((local) => (
-                <Card
-                  name={local.name}
-                  address={local.address}
-                  href={`/local/${local.slug}`}
-                />
-              ))
-            }
-          </ul>
-        ) : (
-          <div class="text-center py-12">
-            <p class="text-cafe">No se pudieron cargar los locales en este momento.</p>
-            <p class="text-sm text-cafe mt-2">Por favor, intenta más tarde.</p>
-          </div>
-        )}
-      </div>
-    </section>
-
-    <!-- Negocios -->
-    <section class="section-business mt-12">
-      <div class="container mx-auto px-4 lg:px-0">
-        <!-- header -->
-        <header class="text-center">
-          <h3 class="text-5xl font-display font-black uppercase leading-none my-8">Tambien puede visitar</h3>
-        </header>
-        <!-- grid -->
-        <ul class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <li>
-            <a
-              href="https://www.instagram.com/dolccefest/"
-              target="_blank"
-              class="block text-center border-2 rounded-md border-kohle bg-creme-claro overflow-hidden hover:border-rot transition"
-            >
-              <img
-                src="/index/dolce.jpg"
-                alt="monpetit"
-                class="h-96 w-full object-cover"
-              />
-              <div class="px-12 py-4">
-                <h4 class="text-2xl font-display font-black uppercase leading-none mb-3">DolceFest</h4>
-                <p class="text-xs">Carritos de algodón, popcorn, churros, frutas, etc.</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://www.instagram.com/santochurroccp/"
-              target="_blank"
-              class="block text-center border-2 rounded-md border-kohle bg-creme-claro overflow-hidden hover:border-rot transition"
-            >
-              <img
-                src="/index/churro.png"
-                alt="monpetit"
-                class="h-96 w-full object-cover"
-              />
-              <div class="px-12 py-4">
-                <h4 class="text-2xl font-display font-black uppercase leading-none mb-3">Santo Churro</h4>
-                <p class="text-xs">Próximamete.</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://sunsetlitoral.cl/"
-              target="_blank"
-              class="block text-center border-2 rounded-md border-kohle bg-creme-claro overflow-hidden hover:border-rot transition"
-            >
-              <img
-                src="/index/sunset.png"
-                alt="monpetit"
-                class="h-96 w-full object-cover"
-              />
-              <div class="px-12 py-4">
-                <h4 class="text-2xl font-display font-black uppercase leading-none mb-3">Sunset litoral Penco</h4>
-                <p class="text-xs">
-                  Estamos en Línea Férrea, Cochrane 53, Penco.
-                </p>
-              </div>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
+    <CartaPreview />
+    <div class="rombos h-12" aria-hidden="true"></div>
+    <LocalesHome />
+    <CarroEventos />
   </main>
 </Layout>

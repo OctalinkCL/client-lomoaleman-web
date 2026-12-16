@@ -1,21 +1,11 @@
 ---
-import branchesData from "../data/branches.json";
+import { branches } from "../lib/branches";
 
-// Los nombres vienen con mayúsculas mezcladas ("ARAUCO", "LOMAS DE SAN ANDRES")
-const titleCase = (name: string) =>
-  name
-    .toLocaleLowerCase("es")
-    .replace(/(^|\s)(\p{L})/gu, (_, space, letter) => space + letter.toLocaleUpperCase("es"))
-    .replace(/ De /g, " de ");
-
-const branches = branchesData
-  .filter((branch: any) => !branch.disabled)
-  .map((branch: any) => ({ slug: branch.slug, name: titleCase(branch.name) }))
-  .sort((a, b) => a.name.localeCompare(b.name, "es"));
+const { sinMargen = false } = Astro.props;
 ---
 
-<footer class="bg-kohle text-creme mt-12">
-  <div class="rauten h-6" aria-hidden="true"></div>
+<footer class="bg-kohle text-creme" class:list={{ "mt-12": !sinMargen }}>
+  <div class="rombos h-6" aria-hidden="true"></div>
 
   <div class="max-w-7xl mx-auto px-5 lg:px-8 pt-16 pb-10 flex flex-col gap-10 lg:flex-row lg:gap-12">
     <div class="lg:w-64 lg:shrink-0">
@@ -78,17 +68,3 @@ const branches = branchesData
     </div>
   </div>
 </footer>
-
-<style>
-  /* Rombos bávaros */
-  .rauten {
-    background: conic-gradient(
-        from -45deg,
-        theme("colors.senf") 90deg,
-        theme("colors.kohle.DEFAULT") 0 180deg,
-        theme("colors.senf") 0 270deg,
-        theme("colors.kohle.DEFAULT") 0
-      )
-      0 0 / 36px 48px;
-  }
-</style>
