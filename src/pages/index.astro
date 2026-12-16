@@ -2,6 +2,7 @@
 import Layout from "@layouts/Layout.astro";
 import branchesData from "../data/branches.json";
 
+import Hero from "@components/Hero.astro";
 import Splide from "@components/Splide.astro";
 import Card from "@components/Card.astro";
 
@@ -13,6 +14,7 @@ const branches = branchesData
 
 <Layout title="Lomo Alemán - Sandwichería y Delivery">
   <main>
+    <Hero />
     <Splide />
 
     <!-- Locales -->
