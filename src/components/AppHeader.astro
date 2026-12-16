@@ -1,73 +1,78 @@
 ---
-import MenuIcon from "@lucide/astro/icons/square-menu";
+import MenuIcon from "@lucide/astro/icons/menu";
 import Instagram from "@lucide/astro/icons/instagram";
 import AppNavigation from "@components/AppNavigation.astro";
 ---
 
-<header
-  class="bg-kohle text-creme sticky top-0 z-50 border-b-4 border-b-senf"
->
+<header class="sticky top-0 z-50 bg-kohle text-creme border-b-4 border-senf">
   <div
-    class="container header-app mx-auto lg:flex lg:items-center lg:justify-between lg:h-24"
+    class="max-w-7xl mx-auto px-4 sm:px-5 lg:px-8 py-3 flex flex-wrap items-center gap-x-2 sm:gap-x-3 lg:gap-x-6"
   >
-    <!-- header -->
-    <div
-      class="flex justify-between items-center px-4 py-2 lg:px-0 lg:py-0 lg:w-1/5"
-    >
-      <!-- brand -->
-      <a href="/" aria-label="Link to home page">
-        <img src="/img/logo_text.svg" alt="LomoAleman" class="w-44 lg:w-48" />
-      </a>
-      <button
-        id="button"
-        class="lg:hidden bg-kohle-suave px-3 py-2 rounded"
-        aria-label="Button nav"
-      >
-        <MenuIcon />
-      </button>
-    </div>
-
-    <!-- navigation -->
-    <nav class="bg-kohle-suave lg:bg-transparent navigation hidden lg:block">
-      <AppNavigation title="Inicio" href="/" />
-      <AppNavigation title="Carta Online" href="/carta" />
-      <AppNavigation
-        title="Carta Instagram"
-        href="https://www.instagram.com/stories/highlights/18340550614084927/"
-        target="_blank"
+    <a href="/" aria-label="Inicio" class="mr-auto lg:mr-0">
+      <img
+        src="/img/logo_text.svg"
+        alt="Lomo Alemán"
+        class="w-28 min-[360px]:w-36 sm:w-48"
+        width="190"
+        height="42"
       />
-      <AppNavigation title="Cotiza tu Carro" href="/cotiza-tu-carro" />
+    </a>
+
+    <nav
+      id="menu"
+      aria-label="Principal"
+      class="hidden order-last w-full mt-3 border-t border-dashed border-kohle-linea lg:flex lg:order-none lg:w-auto lg:flex-1 lg:justify-center lg:gap-7 lg:mt-0 lg:border-t-0"
+    >
+      <AppNavigation title="Carta" href="/carta" />
+      <AppNavigation title="Locales" href="/#locales" section="/local/" />
+      <AppNavigation title="Carro para eventos" href="/cotiza-tu-carro" />
     </nav>
 
-    <!-- network -->
-    <ul class="hidden lg:flex lg:w-1/5 justify-end">
-      <li>
-        <a
-          href="https://www.instagram.com/lomoaleman/"
-          target="_blank"
-          aria-label="LomoAleman"
-          class="w-11 h-11 bg-senf text-kohle flex items-center justify-center rounded-full hover:bg-rot hover:text-creme transition"
-        >
-          <Instagram />
-        </a>
-      </li>
-    </ul>
+    <a
+      href="https://www.instagram.com/lomoaleman/"
+      target="_blank"
+      rel="noopener"
+      aria-label="Instagram de Lomo Alemán"
+      class="hidden lg:flex w-11 h-11 items-center justify-center hover:text-senf transition"
+    >
+      <Instagram size={22} />
+    </a>
+
+    <a
+      href="/#locales"
+      class="font-mono font-semibold uppercase tracking-wider whitespace-nowrap text-xs lg:text-sm px-3 py-3 lg:px-5 bg-senf text-kohle shadow-[4px_4px_0_theme(colors.rot)] hover:bg-creme transition"
+    >
+      Pedir ahora
+    </a>
+
+    <button
+      id="menu-button"
+      type="button"
+      class="lg:hidden w-11 h-11 flex items-center justify-center bg-kohle-suave rounded"
+      aria-label="Menú"
+      aria-controls="menu"
+      aria-expanded="false"
+    >
+      <MenuIcon />
+    </button>
   </div>
 </header>
 
 <script>
-  const button = document.getElementById("button");
-  const menu = document.querySelector(".navigation");
+  const button = document.getElementById("menu-button");
+  const menu = document.getElementById("menu");
 
-  function toggle() {
-    if (menu?.classList.contains("hidden")) {
-      console.debug("UNO");
-      menu.classList.remove("hidden");
-    } else {
-      console.debug("DOS");
-      menu?.classList.add("hidden");
-    }
-  }
+  const setOpen = (open: boolean) => {
+    menu?.classList.toggle("hidden", !open);
+    button?.setAttribute("aria-expanded", String(open));
+  };
 
-  button?.addEventListener("click", toggle);
+  button?.addEventListener("click", () => {
+    setOpen(button.getAttribute("aria-expanded") !== "true");
+  });
+
+  // Al ir a una sección de la misma página no hay recarga: cerrar el menú
+  menu?.addEventListener("click", (event) => {
+    if ((event.target as HTMLElement).closest("a")) setOpen(false);
+  });
 </script>

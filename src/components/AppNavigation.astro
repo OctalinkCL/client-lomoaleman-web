@@ -2,19 +2,21 @@
 interface Props {
   title: string;
   href: string;
-  target?: string;
+  /** Prefijo de rutas que también marcan este enlace como activo */
+  section?: string;
 }
 
-const { title, href, target } = Astro.props;
-const isActive = Astro.url.pathname === href;
+const { title, href, section } = Astro.props;
+// En el build la ruta llega con "/" final (/carta/)
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isActive = path === href || (!!section && path.startsWith(section));
 ---
 
 <a
-  class="block animate-wiggle px-6 py-3 border-b font-medium border-kohle-linea | lg:inline-block lg:px-4 lg:py-2 lg:rounded-full lg:border-b-0 lg:font-bold lg:text-lg lg:hover:bg-senf lg:hover:text-kohle transition"
   href={href}
-  aria-label={title}
-  target={target}
-  class:list={isActive ? "bg-kohle-linea | lg:bg-senf lg:text-kohle" : ""}
+  aria-current={isActive ? "page" : undefined}
+  class="block py-3 border-b border-dashed border-kohle-linea font-mono text-[13px] font-semibold uppercase tracking-wider hover:text-senf transition lg:border-b-2 lg:border-solid"
+  class:list={isActive ? "text-senf lg:border-b-senf" : "lg:border-b-transparent"}
 >
   {title}
 </a>

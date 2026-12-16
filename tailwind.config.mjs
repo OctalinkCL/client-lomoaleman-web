@@ -25,6 +25,7 @@ export default {
 					oscuro: '#E8DCC4',
 					linea: '#C9B79A',
 				},
+				arena: { DEFAULT: '#D9CBB3', oscura: '#B8A58C' }, // texto sobre carbón
 				cafe: '#6B5A48', // texto secundario sobre crema
 				rot: '#B42A18', // rojo: precios, stickers y ofertas
 				tanne: '#2E4630', // verde: solo detalles
