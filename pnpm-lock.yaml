@@ -32,9 +32,6 @@ importers:
       '@lucide/astro':
         specifier: ^0.536.0
         version: 0.536.0(astro@5.17.3(@types/node@24.1.0)(@vercel/functions@2.2.13)(jiti@1.21.7)(rollup@4.46.2)(typescript@5.9.2)(yaml@2.8.0))
-      '@splidejs/splide':
-        specifier: ^4.1.4
-        version: 4.1.4
       '@vercel/analytics':
         specifier: ^1.6.1
         version: 1.6.1
@@ -813,9 +810,6 @@ packages:
 
   '@shikijs/vscode-textmate@10.0.2':
     resolution: {integrity: sha512-83yeghZ2xxin3Nj8z1NMd/NCuca+gsYXswywDy5bHvwlWL8tpTQmzGeUuHd9FC3E/SBEMvzJRwWEOz5gGes9Qg==}
-
-  '@splidejs/splide@4.1.4':
-    resolution: {integrity: sha512-5I30evTJcAJQXt6vJ26g2xEkG+l1nXcpEw4xpKh0/FWQ8ozmAeTbtniVtVmz2sH1Es3vgfC4SS8B2X4o5JMptA==}
 
   '@types/debug@4.1.12':
     resolution: {integrity: sha512-vIChWdVG3LG1SMxEvI/AK+FWJthlrqlTu7fbrlywTkkaONwk/UAGaULXRlf8vkzFBLVm0zkMdCquhL5aOjhXPQ==}
@@ -3159,8 +3153,6 @@ snapshots:
       '@types/hast': 3.0.4
 
   '@shikijs/vscode-textmate@10.0.2': {}
-
-  '@splidejs/splide@4.1.4': {}
 
   '@types/debug@4.1.12':
     dependencies:

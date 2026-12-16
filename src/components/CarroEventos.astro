@@ -1,7 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import ContactoCarro from "./ContactoCarro.astro";
 import Contenedor from "./Contenedor.astro";
 import TituloSeccion from "./TituloSeccion.astro";
+import { CARRO_FOTOS } from "../lib/carro";
 ---
 
 <section class="bg-rot text-creme">
@@ -17,9 +19,22 @@ import TituloSeccion from "./TituloSeccion.astro";
     </div>
 
     <div class="grid grid-cols-2 gap-3">
-      <img src="/cotiza/1.webp" alt="Carro Lomo Alemán en un evento" width="1000" height="709" loading="lazy" class="col-span-2 w-full aspect-video object-cover" />
-      <img src="/cotiza/2.webp" alt="Carro Lomo Alemán atendiendo en una fiesta" width="582" height="600" loading="lazy" class="w-full aspect-[4/3] object-cover" />
-      <img src="/cotiza/3.webp" alt="Preparación de pedidos en el carro Lomo Alemán" width="582" height="600" loading="lazy" class="w-full aspect-[4/3] object-cover" />
+      {
+        CARRO_FOTOS.slice(0, 3).map((foto, i) => (
+          <Image
+            src={foto.src}
+            alt={foto.alt}
+            widths={i === 0 ? [400, 640, 800, 1000] : [240, 360, 480, 582]}
+            sizes={
+              i === 0
+                ? "(min-width: 1280px) 584px, (min-width: 1024px) 46vw, 100vw"
+                : "(min-width: 1280px) 286px, (min-width: 1024px) 23vw, 45vw"
+            }
+            loading="lazy"
+            class:list={["w-full object-cover", i === 0 ? "col-span-2 aspect-video" : "aspect-[4/3]"]}
+          />
+        ))
+      }
     </div>
   </Contenedor>
 </section>

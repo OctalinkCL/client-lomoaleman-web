@@ -21,7 +21,6 @@
     "@fontsource/germania-one": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@lucide/astro": "^0.536.0",
-    "@splidejs/splide": "^4.1.4",
     "@vercel/analytics": "^1.6.1",
     "astro": "^5.0.0",
     "leaflet": "^1.9.4",

@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import BandaAccion from "../components/BandaAccion.astro";
 import ContactoCarro from "../components/ContactoCarro.astro";
@@ -6,16 +7,7 @@ import Contenedor from "../components/Contenedor.astro";
 import PortadaPagina from "../components/PortadaPagina.astro";
 import Tarjeta from "../components/Tarjeta.astro";
 import TituloSeccion from "../components/TituloSeccion.astro";
-import { CARRO_WHATSAPP } from "../lib/carro";
-
-// La primera foto es apaisada y va grande; las demás son casi cuadradas
-const fotos = [
-  { src: "/cotiza/1.webp", ancho: 1000, alto: 709, alt: "El carro Lomo Alemán junto a un canasto de pan en un salón de eventos" },
-  { src: "/cotiza/2.webp", ancho: 582, alto: 600, alt: "El carro instalado en la terraza de una fiesta" },
-  { src: "/cotiza/3.webp", ancho: 582, alto: 600, alt: "Atención de pedidos en el carro" },
-  { src: "/cotiza/4.webp", ancho: 582, alto: 600, alt: "El carro atendiendo de noche junto a la entrada" },
-  { src: "/cotiza/5.webp", ancho: 582, alto: 600, alt: "El carro armado con salsas y vasos, listo para servir" },
-];
+import { CARRO_FOTOS, CARRO_WHATSAPP } from "../lib/carro";
 ---
 
 <Layout title="Cotización Carro - Lomo Alemán" pieSinMargen>
@@ -36,14 +28,18 @@ const fotos = [
       <TituloSeccion antetitulo="Foodcart · Eventos" class="text-5xl lg:text-[72px]">El carro en acción</TituloSeccion>
       <ul class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
         {
-          fotos.map((foto, i) => (
+          CARRO_FOTOS.map((foto, i) => (
             <li class:list={[i === 0 && "col-span-2 lg:row-span-2"]}>
               <Tarjeta class="overflow-hidden">
-                <img
+                <Image
                   src={foto.src}
                   alt={foto.alt}
-                  width={foto.ancho}
-                  height={foto.alto}
+                  widths={i === 0 ? [400, 640, 835, 1000] : [240, 360, 480, 582]}
+                  sizes={
+                    i === 0
+                      ? "(min-width: 1280px) 835px, (min-width: 1024px) 66vw, 100vw"
+                      : "(min-width: 1280px) 282px, (min-width: 1024px) 23vw, 45vw"
+                  }
                   loading={i === 0 ? "eager" : "lazy"}
                   class:list={[
                     "w-full h-full object-cover",
