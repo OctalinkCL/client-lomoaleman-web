@@ -1,0 +1,18 @@
+---
+// Tarjeta de un local que enlaza a su página
+import Tarjeta from "./Tarjeta.astro";
+
+interface Props {
+  slug: string;
+  nombre: string;
+  direccion?: string;
+}
+
+const { slug, nombre, direccion } = Astro.props;
+---
+
+<Tarjeta href={`/local/${slug}`} class="p-6">
+  <h3 class="font-display font-black uppercase leading-none text-[34px]">{nombre}</h3>
+  {direccion && <p class="mt-2.5 font-mono text-[13px] text-cafe">{direccion}</p>}
+  <span class="mt-auto pt-4 font-mono text-xs font-semibold uppercase tracking-widest text-rot">Ver local →</span>
+</Tarjeta>

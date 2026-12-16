@@ -1,0 +1,93 @@
+---
+// Mapa con un pin numerado por local (Leaflet).
+// Se controla desde la página con los eventos "mapa:mostrar" y "mapa:centrar".
+import "leaflet/dist/leaflet.css";
+
+interface Props {
+  puntos: { slug: string; numero: string; nombre: string; coords: [number, number] }[];
+  class?: string;
+}
+
+const { puntos, class: clase } = Astro.props;
+---
+
+<!-- isolate: las capas de Leaflet no deben tapar el encabezado fijo -->
+<div
+  id="mapa-locales"
+  class:list={["isolate border-2 border-kohle bg-kohle-suave", clase]}
+  data-puntos={JSON.stringify(puntos)}
+></div>
+
+<script>
+  import L from "leaflet";
+
+  // Proveedor del dibujo del mapa. OpenStreetMap no pide clave pero no garantiza el servicio
+  const TESELAS = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  const ATRIBUCION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+
+  type Punto = { slug: string; numero: string; nombre: string; coords: [number, number] };
+
+  const caja = document.getElementById("mapa-locales")!;
+  const puntos: Punto[] = JSON.parse(caja.dataset.puntos!);
+
+  const mapa = L.map(caja, { scrollWheelZoom: false });
+  L.tileLayer(TESELAS, { attribution: ATRIBUCION, maxZoom: 19 }).addTo(mapa);
+
+  const marcas = new Map(
+    puntos.map((punto) => {
+      const enlace = document.createElement("a");
+      enlace.href = `/local/${punto.slug}`;
+      enlace.textContent = `${punto.nombre} →`;
+      const marca = L.marker(punto.coords, {
+        title: punto.nombre,
+        icon: L.divIcon({ className: "pin-local", html: punto.numero, iconSize: [30, 30] }),
+      }).bindPopup(enlace);
+      return [punto.slug, marca.addTo(mapa)];
+    }),
+  );
+
+  const encuadrar = () => {
+    const visibles = [...marcas.values()].filter((m) => mapa.hasLayer(m));
+    if (visibles.length) mapa.fitBounds(L.featureGroup(visibles).getBounds(), { padding: [30, 30], maxZoom: 15 });
+  };
+  encuadrar();
+
+  window.addEventListener("mapa:mostrar", (event) => {
+    const slugs: string[] = (event as CustomEvent).detail;
+    mapa.closePopup();
+    marcas.forEach((marca, slug) => (slugs.includes(slug) ? marca.addTo(mapa) : marca.remove()));
+    encuadrar();
+  });
+
+  window.addEventListener("mapa:centrar", (event) => {
+    const marca = marcas.get((event as CustomEvent).detail);
+    if (!marca) return;
+    mapa.setView(marca.getLatLng(), 16);
+    marca.openPopup();
+    // En el celular el mapa queda arriba del listado: llevar la vista hacia él
+    const { top, bottom } = caja.getBoundingClientRect();
+    if (top < 72 || bottom > innerHeight) caja.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+</script>
+
+<style is:global>
+  /* El mapa claro de OpenStreetMap, oscurecido */
+  #mapa-locales .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) sepia(0.25);
+  }
+  #mapa-locales .pin-local {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: theme("colors.senf");
+    border: 2px solid theme("colors.kohle.DEFAULT");
+    color: theme("colors.kohle.DEFAULT");
+    font: 600 11px theme("fontFamily.mono");
+  }
+  #mapa-locales .leaflet-popup-content a {
+    color: theme("colors.kohle.DEFAULT");
+    font: 600 13px theme("fontFamily.mono");
+    text-transform: uppercase;
+  }
+</style>

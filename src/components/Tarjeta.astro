@@ -1,0 +1,20 @@
+---
+// Caja con borde y sombra dura. Es un enlace si recibe href
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a">;
+
+const { class: clase, ...resto } = Astro.props;
+const Etiqueta = resto.href ? "a" : "article";
+---
+
+<Etiqueta
+  class:list={[
+    "flex flex-col h-full bg-creme-claro border-2 border-kohle shadow-[6px_6px_0_theme(colors.kohle.DEFAULT)] transition",
+    resto.href && "hover:shadow-[6px_6px_0_theme(colors.senf)] hover:-translate-y-0.5",
+    clase,
+  ]}
+  {...resto}
+>
+  <slot />
+</Etiqueta>

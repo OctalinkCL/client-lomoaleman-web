@@ -4,6 +4,7 @@ import Boton from "../components/Boton.astro";
 import CartaPlatos from "../components/CartaPlatos.astro";
 import Contenedor from "../components/Contenedor.astro";
 import Pastilla from "../components/Pastilla.astro";
+import PortadaPagina from "../components/PortadaPagina.astro";
 import TituloSeccion from "../components/TituloSeccion.astro";
 import { secciones, barColon } from "../lib/carta";
 
@@ -13,19 +14,12 @@ const TITULO = "text-5xl sm:text-7xl lg:text-8xl";
 
 <Layout title="Carta - Lomo Alemán">
   <main>
-    <section class="bg-kohle text-creme">
-      <Contenedor class="py-10 lg:py-12 flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <p class="mb-2 font-accent text-3xl text-senf">Speisekarte</p>
-          <h1 class="font-display font-black uppercase leading-[0.9] text-7xl lg:text-[150px]">
-            La carta<span class="text-senf">.</span>
-          </h1>
-        </div>
-        <p class="max-w-sm text-base lg:text-[17px] leading-relaxed text-arena">
-          Elige una sección. Precios en pesos chilenos.
-        </p>
-      </Contenedor>
-    </section>
+    <PortadaPagina acento="Speisekarte">
+      <Fragment slot="titulo">La carta<span class="text-senf">.</span></Fragment>
+      <p class="max-w-sm text-base lg:text-[17px] leading-relaxed text-arena">
+        Elige una sección. Precios en pesos chilenos.
+      </p>
+    </PortadaPagina>
 
     <!-- top: alto del encabezado fijo -->
     <nav aria-label="Secciones de la carta" class="sticky top-[72px] z-40 bg-senf border-b-[3px] border-kohle">

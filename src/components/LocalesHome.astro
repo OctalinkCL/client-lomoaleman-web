@@ -34,6 +34,7 @@ const comunas = ["Concepción", "Penco", "San Pedro", "Hualpén", "Lota"];
               class="border-b border-dashed border-kohle-linea"
               data-buscar={`${branch.name} ${branch.address}`}
               hidden={i >= VISIBLES}
+              data-inicial={i < VISIBLES ? "" : undefined}
             >
               <div class="flex items-center gap-4 sm:gap-6 py-4">
                 <span class="w-6 sm:w-8 shrink-0 font-mono text-[13px] text-senf">{String(i + 1).padStart(2, "0")}</span>
@@ -51,14 +52,13 @@ const comunas = ["Concepción", "Penco", "San Pedro", "Hualpén", "Lota"];
           ))
         }
       </ul>
-      <button
+      <a
         id="ver-locales"
-        type="button"
-        class="mt-6 py-3 font-mono font-semibold uppercase tracking-wider text-sm text-senf underline underline-offset-4 hover:text-creme transition"
-        data-visibles={VISIBLES}
+        href="/locales"
+        class="inline-block mt-6 py-3 font-mono font-semibold uppercase tracking-wider text-sm text-senf underline underline-offset-4 hover:text-creme transition"
       >
         Ver los {branches.length} locales →
-      </button>
+      </a>
     </div>
   </Contenedor>
 </section>
@@ -66,30 +66,16 @@ const comunas = ["Concepción", "Penco", "San Pedro", "Hualpén", "Lota"];
 <script>
   const rows = [...document.querySelectorAll<HTMLLIElement>("#lista-locales > li")];
   const chips = [...document.querySelectorAll<HTMLButtonElement>("[data-comuna]")];
-  const more = document.getElementById("ver-locales")!;
-  const limit = Number(more.dataset.visibles);
   let comuna = "";
-  let expanded = false;
-
-  const update = () => {
-    rows.forEach((row, i) => {
-      row.hidden = comuna ? !row.dataset.buscar!.includes(comuna) : !expanded && i >= limit;
-    });
-    more.hidden = !!comuna || expanded;
-    chips.forEach((chip) => {
-      chip.setAttribute("aria-pressed", String(chip.dataset.comuna === comuna));
-    });
-  };
 
   chips.forEach((chip) => {
     chip.addEventListener("click", () => {
       // Tocar de nuevo la comuna activa quita el filtro
       comuna = comuna === chip.dataset.comuna ? "" : chip.dataset.comuna!;
-      update();
+      rows.forEach((row) => {
+        row.hidden = comuna ? !row.dataset.buscar!.includes(comuna) : !("inicial" in row.dataset);
+      });
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.comuna === comuna)));
     });
-  });
-  more.addEventListener("click", () => {
-    expanded = true;
-    update();
   });
 </script>

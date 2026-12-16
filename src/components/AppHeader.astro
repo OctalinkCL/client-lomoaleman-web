@@ -25,7 +25,7 @@ import AppNavigation from "@components/AppNavigation.astro";
       class="hidden order-last w-full mt-3 border-t border-dashed border-kohle-linea lg:flex lg:order-none lg:w-auto lg:flex-1 lg:justify-center lg:gap-7 lg:mt-0 lg:border-t-0"
     >
       <AppNavigation title="Carta" href="/carta" />
-      <AppNavigation title="Locales" href="/#locales" section="/local/" />
+      <AppNavigation title="Locales" href="/locales" section="/local/" />
       <AppNavigation title="Carro para eventos" href="/cotiza-tu-carro" />
     </nav>
 
@@ -39,7 +39,7 @@ import AppNavigation from "@components/AppNavigation.astro";
       <Instagram size={22} />
     </a>
 
-    <Boton href="/#locales" talla="sm" class="lg:text-sm lg:px-5">Pedir ahora</Boton>
+    <Boton href={Astro.url.pathname === "/" ? "#locales" : "/locales"} talla="sm" class="lg:text-sm lg:px-5">Pedir ahora</Boton>
 
     <button
       id="menu-button"

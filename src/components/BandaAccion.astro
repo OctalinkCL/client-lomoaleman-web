@@ -1,0 +1,22 @@
+---
+// Franja de color con una pregunta y un botón
+import Boton from "./Boton.astro";
+import Contenedor from "./Contenedor.astro";
+
+interface Props {
+  titulo: string;
+  href: string;
+  boton: string;
+  fondo?: "senf" | "rot";
+}
+
+const { titulo, href, boton, fondo = "senf" } = Astro.props;
+const fondos = { senf: "bg-senf border-t-[3px] border-kohle", rot: "bg-rot text-creme" };
+---
+
+<section class={fondos[fondo]}>
+  <Contenedor class="py-12 lg:py-14 flex flex-wrap items-center justify-between gap-6">
+    <h2 class="font-display font-black uppercase leading-[0.95] text-4xl lg:text-6xl">{titulo}</h2>
+    <Boton href={href} variante={fondo === "rot" ? "claro" : "oscuro"} class="shadow-none">{boton}</Boton>
+  </Contenedor>
+</section>

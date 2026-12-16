@@ -1,0 +1,84 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BandaAccion from "../components/BandaAccion.astro";
+import Contenedor from "../components/Contenedor.astro";
+import FichaLocal from "../components/FichaLocal.astro";
+import MapaLocales from "../components/MapaLocales.astro";
+import Pastilla from "../components/Pastilla.astro";
+import PortadaPagina from "../components/PortadaPagina.astro";
+import { branches, SECTOR_NOMBRES } from "../lib/branches";
+
+const lista = branches.map((local, i) => ({ local, numero: String(i + 1).padStart(2, "0") }));
+const puntos = lista.flatMap(({ local, numero }) =>
+  local.coords ? [{ slug: local.slug, numero, nombre: local.name, coords: local.coords }] : [],
+);
+const sectores = [["todos", "Todos"], ...Object.entries(SECTOR_NOMBRES)];
+---
+
+<Layout title="Locales - Lomo Alemán" pieSinMargen>
+  <main>
+    <PortadaPagina acento="Standorte" tamano="text-6xl lg:text-[132px]">
+      <Fragment slot="titulo">{branches.length} locales.<br /><span class="text-senf">Elige el tuyo.</span></Fragment>
+      <div slot="abajo" class="mt-9 flex flex-wrap gap-2" role="group" aria-label="Filtrar por sector">
+        {sectores.map(([id, nombre]) => (
+          <Pastilla fondo="oscuro" data-sector={id} aria-pressed={id === "todos" ? "true" : "false"}>
+            {nombre}
+          </Pastilla>
+        ))}
+      </div>
+    </PortadaPagina>
+
+    <div class="rombos h-6" aria-hidden="true"></div>
+
+    <!-- El conteo va en su propia fila: así el mapa y las fichas parten a la misma altura -->
+    <Contenedor class="pt-10 lg:pt-14 pb-20 grid lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-x-8">
+      <p id="conteo" class="mb-5 font-mono text-[13px] text-cafe lg:col-start-1 lg:row-start-1" role="status">
+        Mostrando {branches.length} de {branches.length} locales
+      </p>
+
+      <ul id="fichas" class="grid content-start self-start gap-5 sm:grid-cols-2 lg:col-start-1 lg:row-start-2">
+        {lista.map(({ local, numero }) => (
+          <li data-slug={local.slug} data-sector={local.sector}>
+            <FichaLocal local={local} numero={numero} />
+          </li>
+        ))}
+      </ul>
+
+      <aside class="order-first mb-8 lg:order-none lg:mb-0 lg:col-start-2 lg:row-start-2 lg:self-start lg:sticky lg:top-24">
+        <MapaLocales puntos={puntos} class="h-80 lg:h-[560px]" />
+        <p class="mt-3 text-sm text-cafe">Toca una ficha y el mapa se centra en ese local.</p>
+      </aside>
+    </Contenedor>
+
+    <BandaAccion fondo="rot" titulo="¿Un evento? Lleva el carro." href="/cotiza-tu-carro" boton="Cotiza tu carro →" />
+  </main>
+</Layout>
+
+<script>
+  const fichas = [...document.querySelectorAll<HTMLLIElement>("#fichas > li")];
+  const sectores = [...document.querySelectorAll<HTMLButtonElement>("button[data-sector]")];
+  const conteo = document.getElementById("conteo")!;
+
+  const avisar = (nombre: string, detail: unknown) => window.dispatchEvent(new CustomEvent(nombre, { detail }));
+
+  sectores.forEach((boton) => {
+    boton.addEventListener("click", () => {
+      const sector = boton.dataset.sector!;
+      const visibles = fichas.filter((ficha) => {
+        ficha.hidden = sector !== "todos" && ficha.dataset.sector !== sector;
+        return !ficha.hidden;
+      });
+      sectores.forEach((b) => b.setAttribute("aria-pressed", String(b === boton)));
+      conteo.textContent = `Mostrando ${visibles.length} de ${fichas.length} locales`;
+      avisar("mapa:mostrar", visibles.map((ficha) => ficha.dataset.slug));
+    });
+  });
+
+  fichas.forEach((ficha) => {
+    ficha.addEventListener("click", (event) => {
+      // Los enlaces de la ficha hacen lo suyo; el resto centra el mapa
+      if ((event.target as HTMLElement).closest("a")) return;
+      avisar("mapa:centrar", ficha.dataset.slug);
+    });
+  });
+</script>

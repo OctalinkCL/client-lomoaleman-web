@@ -1,0 +1,27 @@
+---
+// Cabecera oscura de una página: frase en gótica y titular grande
+import Contenedor from "./Contenedor.astro";
+
+interface Props {
+  acento: string;
+  /** Tamaño del titular */
+  tamano?: string;
+}
+
+const { acento, tamano = "text-7xl lg:text-[150px]" } = Astro.props;
+---
+
+<section class="bg-kohle text-creme">
+  <Contenedor class="py-10 lg:py-12">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="mb-2 font-accent text-3xl text-senf">{acento}</p>
+        <h1 class:list={["font-display font-black uppercase leading-[0.9]", tamano]}>
+          <slot name="titulo" />
+        </h1>
+      </div>
+      <slot />
+    </div>
+    <slot name="abajo" />
+  </Contenedor>
+</section>

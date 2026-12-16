@@ -1,13 +1,7 @@
 ---
-import Boton from "./Boton.astro";
+import ContactoCarro from "./ContactoCarro.astro";
 import Contenedor from "./Contenedor.astro";
 import TituloSeccion from "./TituloSeccion.astro";
-
-const contactos = [
-  { texto: "Cotizar por WhatsApp", href: "https://wa.me/56942760766?text=Hola,%20quiero%20cotizar%20un%20carro", principal: true },
-  { texto: "Llámanos", href: "tel:+56942760766" },
-  { texto: "Enviar correo", href: "mailto:contacto@lomoaleman.cl" },
-];
 ---
 
 <section class="bg-rot text-creme">
@@ -19,20 +13,7 @@ const contactos = [
       <p class="mt-6 max-w-md text-lg leading-relaxed">
         Cotiza nuestro carrito para eventos especiales. Contáctanos por el canal que prefieras.
       </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        {
-          contactos.map((contacto) => (
-            <Boton
-              href={contacto.href}
-              target={contacto.href.startsWith("https") ? "_blank" : undefined}
-              rel={contacto.href.startsWith("https") ? "noopener" : undefined}
-              variante={contacto.principal ? "claro" : "borde-claro"}
-            >
-              {contacto.texto}
-            </Boton>
-          ))
-        }
-      </div>
+      <ContactoCarro class="mt-8" />
     </div>
 
     <div class="grid grid-cols-2 gap-3">

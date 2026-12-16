@@ -1,0 +1,46 @@
+---
+// Ficha de un local en el listado: datos, pedir, ver local y centrar el mapa
+import MapPin from "@lucide/astro/icons/map-pin";
+import Boton from "./Boton.astro";
+import Tarjeta from "./Tarjeta.astro";
+import type { Local } from "../lib/branches";
+
+interface Props {
+  local: Local;
+  numero: string;
+}
+
+const { local, numero } = Astro.props;
+const pedir = local.whatsapp ?? local.phone?.href;
+---
+
+<Tarjeta class="px-5 pt-5 pb-5 gap-2">
+  <div class="flex items-center justify-between gap-2">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-rot">{numero} · {local.sectorNombre}</p>
+    {local.coords && (
+      <button type="button" data-centrar={local.slug} aria-label={`Ver ${local.name} en el mapa`} class="-m-2 p-2 text-cafe hover:text-rot transition">
+        <MapPin size={18} />
+      </button>
+    )}
+  </div>
+  <h2 class="font-display font-black uppercase leading-[0.95] text-[32px]">{local.name}</h2>
+  <p class:list={["font-mono text-[13px] leading-snug min-h-10", local.address ? "text-kohle-linea" : "text-rot"]}>
+    {local.address || "Dirección por confirmar"}
+  </p>
+  <div class="mt-auto pt-2 flex gap-2">
+    {pedir && (
+      <Boton
+        href={pedir}
+        target={local.whatsapp ? "_blank" : undefined}
+        rel={local.whatsapp ? "noopener" : undefined}
+        aria-label={local.whatsapp ? `Pedir en ${local.name} por WhatsApp` : `Llamar a ${local.name}`}
+        variante="plano"
+        talla="sm"
+        class="flex-1"
+      >
+        Pedir
+      </Boton>
+    )}
+    <Boton href={`/local/${local.slug}`} variante="borde-oscuro" talla="sm" class="flex-1">Ver local</Boton>
+  </div>
+</Tarjeta>

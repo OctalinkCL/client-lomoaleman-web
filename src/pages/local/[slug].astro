@@ -1,93 +1,135 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import branchesData from "../../data/branches.json";
-import Button from "../../components/Button.astro";
 import Instagram from "@lucide/astro/icons/instagram";
+import WhatsApp from "@lucide/astro/icons/message-circle";
+import Layout from "../../layouts/Layout.astro";
+import BandaAccion from "../../components/BandaAccion.astro";
+import Boton from "../../components/Boton.astro";
+import Contenedor from "../../components/Contenedor.astro";
+import TarjetaLocal from "../../components/TarjetaLocal.astro";
+import TituloSeccion from "../../components/TituloSeccion.astro";
+import { branches, sugeridos } from "../../lib/branches";
 
-// Generar rutas estáticas para todos los locales no disabled
 export function getStaticPaths() {
-  return branchesData
-    .filter((b: any) => !b.disabled)
-    .map((branch: any) => ({
-      params: { slug: branch.slug },
-      props: { branch }
-    }));
+  return branches.map((local) => ({ params: { slug: local.slug }, props: { local } }));
 }
 
-const { branch } = Astro.props;
+const { local } = Astro.props;
+const { cerca, locales } = sugeridos(local.slug);
 ---
 
-<Layout title={`${branch.name} - Lomo Aleman`}>
-  <!-- Meta tags para cache control -->
-  <meta slot="head" http-equiv="Cache-Control" content="public, max-age=3600" />
-
+<Layout title={`${local.name} - Lomo Aleman`} pieSinMargen>
   <main>
-    <div class="container mx-auto px-4 lg:px-0">
-      <h1 class="text-6xl font-display font-black uppercase leading-none my-12">{branch.name}</h1>
-      <p class="text-xl font-medium mb-3">
-        Lomo Alemán {branch.name} - Sandwichería Delivery
-      </p>
+    <section class="bg-kohle text-creme">
+      <Contenedor class="pt-8 lg:pt-10 pb-14 lg:pb-20">
+        <nav aria-label="Ruta" class="font-mono text-[13px] uppercase tracking-widest text-arena-oscura">
+          <a href="/locales" class="underline underline-offset-4 hover:text-senf transition">Standorte</a>
+          / {local.name}
+        </nav>
 
-      <ul class="mb-9 font-mono text-sm space-y-1">
-        {branch.address && <li>{branch.address}</li>}
-        {
-          branch.phone ? (
-            <li>
-              Fono:{" "}
-              <a
-                href={`tel:+${branch.phone}`}
-                class="hover:text-rot transition underline underline-offset-2"
-              >
-                +{branch.phone}
-              </a>
-            </li>
-          ) : null
-        }
-      </ul>
+        <div class:list={["mt-8 lg:mt-9 grid gap-10 lg:gap-12", local.map && "lg:grid-cols-2"]}>
+          <div class="columna min-w-0">
+            <p class="mb-2.5 font-accent text-3xl text-senf">Willkommen in</p>
+            <h1 class="nombre font-display font-black uppercase break-words">{local.name}</h1>
+            <p class="mt-4 text-lg text-arena">Lomo Alemán {local.name} · Sandwichería y delivery</p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- instagram -->
-        {
-          branch.instagram && (
-            <a href={branch.instagram} target="_blank" class="flex border-2 rounded-md p-4 text-xl font-bold items-center justify-center text-white | bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045]">
-              <Instagram class="me-3" />
-              Siguenos en Instagram
-            </a>
-          )
-        }
-        <!-- phone -->
-        {
-          branch.phone && (
-            <Button title="Realizar Pedido" href={`tel:${branch.phone}`} />
-          )
-        }
+            {(local.address || local.phone) && (
+              <dl class="mt-9 font-mono text-[15px] border-t border-dashed border-kohle-linea">
+                {local.address && (
+                  <div class="fila">
+                    <dt>Dirección</dt>
+                    <dd>{local.address}</dd>
+                  </div>
+                )}
+                {local.phone && (
+                  <div class="fila">
+                    <dt>Teléfono</dt>
+                    <dd>
+                      <a href={local.phone.href} class="underline underline-offset-4 hover:text-senf transition">
+                        {local.phone.texto}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            )}
 
-        <!-- whatsapp -->
-        {
-          branch.wsp ? (
-            <Button
-              title="Pedido por Whastapp"
-              href={`https://wa.me/${branch.wsp}/?text=Hola,%20quiero%20hacer%20un%20pedido`}
+            <div class="mt-8 flex flex-wrap gap-4">
+              {local.phone && <Boton href={local.phone.href}>Realizar pedido</Boton>}
+              {local.whatsapp && (
+                <Boton
+                  href={local.whatsapp}
+                  target="_blank"
+                  rel="noopener"
+                  variante={local.phone ? "borde-claro" : "principal"}
+                >
+                  <WhatsApp size={18} class="inline-block -mt-0.5 mr-2" />
+                  Pedido por WhatsApp
+                </Boton>
+              )}
+              {local.instagram && (
+                <Boton href={local.instagram} target="_blank" rel="noopener" variante="borde-claro">
+                  <Instagram size={18} class="inline-block -mt-0.5 mr-2" />
+                  Instagram
+                </Boton>
+              )}
+            </div>
+          </div>
+
+          {local.map && (
+            <iframe
+              class="w-full h-full min-h-80 lg:min-h-[420px] border-2 border-senf bg-kohle-suave"
+              loading="lazy"
+              src={local.map}
+              title={`Mapa de Lomo Alemán ${local.name}`}
             />
-          ) : null
-        }
+          )}
+        </div>
+      </Contenedor>
+    </section>
 
-        <!-- menu -->
-        {branch.menu ? <Button title="Carta" href={branch.menu} /> : null}
-      </div>
+    <div class="rombos h-9" aria-hidden="true"></div>
 
-      <!-- map -->
-      {
-        branch.map && (
-          <iframe
-            class="mt-6 w-full min-h-80"
-            loading="lazy"
-            src={`${branch.map}`}
-            title={branch.address}
-            aria-label={branch.address}
-          />
-        )
-      }
-    </div>
+    <section>
+      <Contenedor class="py-16 lg:py-24">
+        <TituloSeccion antetitulo="In der Nähe" class="text-5xl lg:text-7xl">
+          {cerca ? "Otros locales cerca" : "Otros locales"}
+        </TituloSeccion>
+        <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {locales.map((otro) => (
+            <li>
+              <TarjetaLocal slug={otro.slug} nombre={otro.name} direccion={otro.address} />
+            </li>
+          ))}
+        </ul>
+      </Contenedor>
+    </section>
+
+    <BandaAccion titulo="¿Ya sabes qué pedir?" href={local.carta} boton="Ver la carta →" />
   </main>
 </Layout>
+
+<style>
+  .columna {
+    container-type: inline-size;
+  }
+  /* Sigue al ancho de la columna para que nombres largos ("Chiguayante") no se corten */
+  .nombre {
+    font-size: min(17.5cqw, 136px);
+    line-height: 0.9;
+  }
+  .fila {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px dashed theme("colors.kohle.linea");
+  }
+  .fila dt {
+    flex: none;
+    width: 6.5rem;
+    padding-top: 0.125rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: theme("colors.senf");
+  }
+</style>
